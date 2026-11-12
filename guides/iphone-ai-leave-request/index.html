@@ -30,7 +30,7 @@
         "description": "請假訊息怎麼打才得體？整理病假、事假、臨時急事、請半天假 4 組請假訊息範例，可一鍵複製後修改；也教你用 Keyly AI 鍵盤把口語草稿改成得體語氣。",
         "inLanguage": "zh-Hant-TW",
         "datePublished": "2026-08-18",
-        "dateModified": "2026-10-14",
+        "dateModified": "2026-11-12",
         "image": "https://keylyapp.com/assets/images/og/iphone-ai-leave-request.png",
         "mainEntityOfPage": "https://keylyapp.com/guides/iphone-ai-leave-request/",
         "author": {
@@ -88,6 +88,19 @@
     function trackDownload(label) {
       gtag('event', 'download_click', { event_category: 'engagement', event_label: label });
     }
+    function trackCtaView() {
+      if (!(window.location.hostname === 'keylyapp.com' || window.location.hostname === 'www.keylyapp.com') || !('IntersectionObserver' in window)) return;
+      var io = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (!entry.isIntersecting) return;
+          io.unobserve(entry.target);
+          var m = (entry.target.getAttribute('onclick') || '').match(/trackDownload\('([^']+)'\)/);
+          if (m) gtag('event', 'cta_view', { event_category: 'engagement', event_label: m[1] });
+        });
+      }, { threshold: 0.6 });
+      document.querySelectorAll('a[onclick*="trackDownload"]').forEach(function(el) { io.observe(el); });
+    }
+    document.addEventListener('DOMContentLoaded', trackCtaView);
     function trackLink(name, destination) {
       if (window.location.hostname === 'keylyapp.com' || window.location.hostname === 'www.keylyapp.com') {
         gtag('event', 'link_click', { event_category: 'engagement', event_label: name, destination: destination });
@@ -858,7 +871,7 @@
 
     <div class="page-header">
       <h1>請假訊息怎麼打？4 種請假訊息範例，可直接複製</h1>
-      <p class="page-meta">更新日期：2026 年 10 月 14 日 · 作者：Keyly 團隊</p>
+      <p class="page-meta">更新日期：2026 年 11 月 12 日 · 作者：Keyly 團隊</p>
     </div>
 
     <p class="hook-lede">你是否也遇過：臨時身體不舒服或有急事，訊息打了又刪，不知道要不要講理由、講多少才不會顯得在找藉口，最後隨便傳一句「我今天請假」就送出，傳完還在想主管會怎麼想？</p>
@@ -873,6 +886,17 @@
           <p class="label">請假訊息範例</p>
           <p class="text">主管早安，不好意思，我今天身體不舒服（[發燒／腸胃不適]），想請一天病假，等等會去看醫生。今天的 [工作項目] 已經跟 [同事姓名] 交代好，有急事可以傳訊息給我，我看到會盡快回覆。謝謝您的體諒。</p>
           <button class="copy-btn" type="button" onclick="copyTemplate(this, 'leave_sick')">一鍵複製</button>
+        </div>
+      </div>
+
+      <div class="mid-cta">
+        <p>複製後還要自己改成你的情況？在 Keyly 鍵盤裡打下口語草稿，AI 就能直接改成得體的請假訊息。</p>
+        <div class="cta-action">
+          <a class="cta-btn" href="https://apps.apple.com/app/apple-store/id6759639348?pt=686508&ct=website_landing&mt=8" target="_blank" rel="noopener" onclick="trackDownload('guide_leave_request_examples')">免費下載 Keyly</a>
+          <div class="cta-sub-proof">
+            <span class="stars">★★★★★ 5.0</span>
+            <span>App Store 滿分好評</span>
+          </div>
         </div>
       </div>
 

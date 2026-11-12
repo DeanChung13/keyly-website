@@ -329,7 +329,7 @@ function Features() {
     {
       icon: <Globe className="w-6 h-6 text-brand-cyan" />,
       title: "雙向無縫跨國翻譯",
-      description: "外國朋友傳訊息來，複製就看懂；你用熟悉的注音打字，一鍵翻成外語直接送出。支援看懂 17 種語言，LINE、IG、WhatsApp 都不用切換 App。"
+      description: "外國朋友傳訊息來，複製就看懂；你用熟悉的注音打字，一鍵翻成外語直接送出。支援看懂 18 種語言，LINE、IG、WhatsApp 都不用切換 App。"
     },
     {
       icon: <Wand2 className="w-6 h-6 text-brand-purple" />,
@@ -397,7 +397,7 @@ function FAQSection() {
     },
     {
       question: "Keyly 鍵盤支援哪些語言？",
-      answer: "打字為繁體中文（注音），並支援中英混合輸入。翻譯支援英文、日文、韓文、越南文、印尼文、西班牙文、法文、德文等 17 種主流語言（基本翻譯支援語言以 iOS 為準，雲端 AI 翻譯支援更多）。AI 生成內容僅供參考。"
+      answer: "打字為繁體中文（注音），並支援中英混合輸入。翻譯支援英文、日文、韓文、越南文、印尼文、泰文、西班牙文、法文、德文等 18 種主流語言（基本翻譯支援語言以 iOS 為準，雲端 AI 翻譯支援更多）。AI 生成內容僅供參考。"
     },
     {
       question: "為什麼安裝時需要開啟「允許完全取用」權限？",

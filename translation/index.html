@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>雙向翻譯鍵盤：外國朋友的訊息複製就翻中文，注音打字一鍵翻回去｜Keyly</title>
-  <meta name="description" content="對方傳任何語言，複製就自動翻譯；你用注音打中文，一鍵翻成對方的語言送出。LINE、IG、WhatsApp 都不用切換 App。注音輸入永久免費，離線也能順暢打字。">
+  <title>iPhone 翻譯鍵盤 App：複製就翻中文，注音打字一鍵翻成外語｜Keyly</title>
+  <meta name="description" content="iPhone 有翻譯鍵盤嗎？Keyly 是 iOS 翻譯鍵盤 App：對方傳任何語言，複製就自動翻譯；你用注音打中文，一鍵翻成對方的語言送出。LINE、IG、WhatsApp 都不用切換 App。">
   <link rel="canonical" href="https://keylyapp.com/translation/">
   <link rel="alternate" hreflang="zh-TW" href="https://keylyapp.com/translation/">
   <link rel="alternate" hreflang="x-default" href="https://keylyapp.com/translation/">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <meta property="og:title" content="雙向翻譯鍵盤：外國朋友的訊息複製就翻中文，注音打字一鍵翻回去｜Keyly">
-  <meta property="og:description" content="對方傳任何語言，複製就自動翻譯；你用注音打中文，一鍵翻成對方的語言送出。LINE、IG、WhatsApp 都不用切換 App。注音輸入永久免費，離線也能順暢打字。">
+  <meta property="og:title" content="iPhone 翻譯鍵盤 App：複製就翻中文，注音打字一鍵翻成外語｜Keyly">
+  <meta property="og:description" content="iPhone 有翻譯鍵盤嗎？Keyly 是 iOS 翻譯鍵盤 App：對方傳任何語言，複製就自動翻譯；你用注音打中文，一鍵翻成對方的語言送出。LINE、IG、WhatsApp 都不用切換 App。">
   <meta property="og:url" content="https://keylyapp.com/translation/">
   <meta property="og:image" content="https://keylyapp.com/assets/images/og-banner.png">
   <meta property="og:image:width" content="1200">
@@ -25,11 +25,11 @@
   "@graph": [
     {
       "@type": "WebPage",
-      "name": "雙向翻譯鍵盤：外國朋友的訊息複製就翻中文，注音打字一鍵翻回去｜Keyly",
-      "description": "對方傳任何語言，複製就自動翻譯；你用注音打中文，一鍵翻成對方的語言送出。LINE、IG、WhatsApp 都不用切換 App。注音輸入永久免費，離線也能順暢打字。",
+      "name": "iPhone 翻譯鍵盤 App：複製就翻中文，注音打字一鍵翻成外語｜Keyly",
+      "description": "iPhone 有翻譯鍵盤嗎？Keyly 是 iOS 翻譯鍵盤 App：對方傳任何語言，複製就自動翻譯；你用注音打中文，一鍵翻成對方的語言送出。LINE、IG、WhatsApp 都不用切換 App。",
       "inLanguage": "zh-Hant-TW",
       "url": "https://keylyapp.com/translation/",
-      "dateModified": "2026-10-22",
+      "dateModified": "2026-11-12",
       "publisher": {
         "@type": "Organization",
         "name": "Keyly",
@@ -86,6 +86,19 @@
     function trackDownload(label) {
       gtag('event', 'download_click', { event_category: 'engagement', event_label: label });
     }
+    function trackCtaView() {
+      if (!(window.location.hostname === 'keylyapp.com' || window.location.hostname === 'www.keylyapp.com') || !('IntersectionObserver' in window)) return;
+      var io = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (!entry.isIntersecting) return;
+          io.unobserve(entry.target);
+          var m = (entry.target.getAttribute('onclick') || '').match(/trackDownload\('([^']+)'\)/);
+          if (m) gtag('event', 'cta_view', { event_category: 'engagement', event_label: m[1] });
+        });
+      }, { threshold: 0.6 });
+      document.querySelectorAll('a[onclick*="trackDownload"]').forEach(function(el) { io.observe(el); });
+    }
+    document.addEventListener('DOMContentLoaded', trackCtaView);
     function trackLink(name, destination) {
       if (window.location.hostname === 'keylyapp.com' || window.location.hostname === 'www.keylyapp.com') {
         gtag('event', 'link_click', { event_category: 'engagement', event_label: name, destination: destination });
@@ -827,11 +840,11 @@
     <p class="breadcrumb"><a href="/">Keyly</a> ／ 雙向翻譯</p>
 
     <div class="page-header">
-      <h1>用注音打中文，跟任何國家的人聊天</h1>
-      <p class="page-meta">更新日期：2026-10-22 · 作者：Keyly 團隊</p>
+      <h1>iPhone 翻譯鍵盤：用注音打中文，跟任何國家的人聊天</h1>
+      <p class="page-meta">更新日期：2026-11-12 · 作者：Keyly 團隊</p>
     </div>
 
-    <p class="hook-lede">對方傳任何語言，複製就自動翻譯；你用注音打中文，一鍵翻成對方的語言送出。LINE、IG、WhatsApp 都不用切換 App。注音輸入永久免費，離線也能順暢打字。</p>
+    <p class="hook-lede">Keyly 是 iPhone 上的翻譯鍵盤 App（也就是 iOS 翻譯鍵盤）：對方傳任何語言，複製就自動翻譯；你用注音打中文，一鍵翻成對方的語言送出。LINE、IG、WhatsApp 都不用切換 App。注音輸入永久免費，離線也能順暢打字。</p>
 
     <div class="legal-content">
       <div class="feature-cta">
@@ -882,7 +895,7 @@
       </div>
 
       <h2>支援哪些語言</h2>
-      <p><strong>看懂對方</strong>：翻譯卡可以把對方的訊息翻成 17 種語言之一：繁體中文、簡體中文、英文、日文、韓文、越南文、印尼文、西班牙文、法文、葡萄牙文、德文、義大利文、荷蘭文、丹麥文、瑞典文、挪威文、土耳其文。使用基本翻譯前，需要先在 Keyly App 下載常用語言的語言包。</p>
+      <p><strong>看懂對方</strong>：翻譯卡可以把對方的訊息翻成 18 種語言之一：繁體中文、簡體中文、英文、日文、韓文、越南文、印尼文、泰文、西班牙文、法文、葡萄牙文、德文、義大利文、荷蘭文、丹麥文、瑞典文、挪威文、土耳其文。使用基本翻譯前，需要先在 Keyly App 下載常用語言的語言包。</p>
       <p><strong>回覆對方</strong>：用內建的翻譯指令把中文翻成對方的語言；內建沒有的語言或想指定語氣，可以用<a href="/guides/iphone-custom-ai-prompt/" onclick="trackLink('guide_custom_prompt','/guides/iphone-custom-ai-prompt/')">自訂 AI 指令</a>。</p>
 
       <h2>剪貼簿翻譯怎麼保護你的隱私</h2>
@@ -920,6 +933,24 @@
           <summary>看懂對方傳來的訊息，會扣 AI 額度嗎？</summary>
           <div class="faq-body">
             <p>iOS 26 以上使用「基本翻譯」不扣額度。iOS 26 以下的裝置沒有基本翻譯，會改用 AI 翻譯，每次扣 1 次 AI 額度；Keyly Pro 不限次數。</p>
+          </div>
+        </details>
+        <details class="faq">
+          <summary>iPhone 有翻譯鍵盤嗎？</summary>
+          <div class="faq-body">
+            <p>iPhone 內建鍵盤主要負責打字，要邊打邊翻譯，需要另外安裝第三方翻譯鍵盤。Keyly 就是這類 iOS 翻譯鍵盤 App：對方的訊息複製後在鍵盤上方翻成中文，你用注音打好中文再一鍵翻成外語。想比較其他翻譯鍵盤，請見〈<a href="/guides/iphone-translation-keyboard-comparison/" onclick="trackLink('guide_translation_compare','/guides/iphone-translation-keyboard-comparison/')">iPhone 翻譯鍵盤推薦：6 款比較</a>〉；在 LINE 裡的實際用法請見〈<a href="/guides/line-translation/" onclick="trackLink('guide_translation','/guides/line-translation/')">LINE 翻譯怎麼用最快？</a>〉。</p>
+          </div>
+        </details>
+        <details class="faq">
+          <summary>鍵盤翻譯不能用怎麼辦？</summary>
+          <div class="faq-body">
+            <p>依序檢查這幾項：</p>
+            <ul>
+              <li>確認已在 iPhone 鍵盤設定開啟 Keyly 的「允許完全取用」，剪貼簿翻譯和雲端 AI 都需要它，詳見〈<a href="/guides/full-access/" onclick="trackLink('guide_full_access','/guides/full-access/')">允許完全取用是什麼？安全嗎？</a>〉。</li>
+              <li>在 Keyly App 的「剪貼簿翻譯」設定確認「複製後自動翻譯」已開啟；iOS 問你是否「允許貼上」時要按允許。</li>
+              <li>網址、電話、純數字，以及沒有空格的字串不會被翻譯，請複製一段完整的句子再試。</li>
+              <li>使用基本翻譯前，要先在 Keyly App 下載對應的語言包。</li>
+            </ul>
           </div>
         </details>
         <details class="faq">

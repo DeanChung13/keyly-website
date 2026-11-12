@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LINE 翻譯怎麼用最快？英文、日文訊息複製就翻中文，打中文直接翻成對方的語言送出｜Keyly</title>
-  <meta name="description" content="在 LINE 跟外國朋友、客戶聊天，不想再切到翻譯 App？用 Keyly 注音鍵盤，對方傳來的外語訊息，複製就在鍵盤上方翻成中文；你打中文，一鍵翻成英文、日文、韓文送出，附 5 組可複製的翻譯指令範本。">
+  <title>LINE 翻譯怎麼用？中英翻譯、英文翻譯：官方翻譯機器人與鍵盤翻譯比較｜Keyly</title>
+  <meta name="description" content="LINE 翻譯怎麼用？比較 LINE 翻譯機器人與鍵盤翻譯：對方傳來的英文、外語訊息，複製就在 Keyly 鍵盤上方翻成中文；你打中文，一鍵翻成英文、日文、韓文送出，也適用印尼文、越南文、泰文，附 5 組可複製的翻譯指令範本。">
   <link rel="canonical" href="https://keylyapp.com/guides/line-translation/">
   <link rel="alternate" hreflang="zh-TW" href="https://keylyapp.com/guides/line-translation/">
   <link rel="alternate" hreflang="x-default" href="https://keylyapp.com/guides/line-translation/">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <meta property="og:title" content="LINE 翻譯怎麼用最快？英文、日文訊息複製就翻中文，打中文直接翻成對方的語言送出｜Keyly">
-  <meta property="og:description" content="在 LINE 跟外國朋友、客戶聊天，不想再切到翻譯 App？用 Keyly 注音鍵盤，對方傳來的外語訊息，複製就在鍵盤上方翻成中文；你打中文，一鍵翻成英文、日文、韓文送出，附 5 組可複製的翻譯指令範本。">
+  <meta property="og:title" content="LINE 翻譯怎麼用？中英翻譯、英文翻譯：官方翻譯機器人與鍵盤翻譯比較｜Keyly">
+  <meta property="og:description" content="LINE 翻譯怎麼用？比較 LINE 翻譯機器人與鍵盤翻譯：對方傳來的英文、外語訊息，複製就在 Keyly 鍵盤上方翻成中文；你打中文，一鍵翻成英文、日文、韓文送出，也適用印尼文、越南文、泰文，附 5 組可複製的翻譯指令範本。">
   <meta property="og:url" content="https://keylyapp.com/guides/line-translation/">
   <meta property="og:image" content="https://keylyapp.com/assets/images/og-banner.png">
   <meta property="og:image:width" content="1200">
@@ -25,12 +25,12 @@
     "@graph": [
       {
         "@type": "Article",
-        "headline": "LINE 翻譯怎麼用最快？英文、日文訊息複製就翻中文，打中文直接翻成對方的語言送出",
-        "name": "LINE 翻譯怎麼用最快？英文、日文訊息複製就翻中文，打中文直接翻成對方的語言送出｜Keyly",
-        "description": "在 LINE 跟外國朋友、客戶聊天，不想再切到翻譯 App？用 Keyly 注音鍵盤，對方傳來的外語訊息，複製就在鍵盤上方翻成中文；你打中文，一鍵翻成英文、日文、韓文送出，附 5 組可複製的翻譯指令範本。",
+        "headline": "LINE 翻譯怎麼用最快？中英翻譯、英文翻譯，複製就翻中文，打中文直接翻成對方的語言",
+        "name": "LINE 翻譯怎麼用？中英翻譯、英文翻譯：官方翻譯機器人與鍵盤翻譯比較｜Keyly",
+        "description": "LINE 翻譯怎麼用？比較 LINE 翻譯機器人與鍵盤翻譯：對方傳來的英文、外語訊息，複製就在 Keyly 鍵盤上方翻成中文；你打中文，一鍵翻成英文、日文、韓文送出，也適用印尼文、越南文、泰文，附 5 組可複製的翻譯指令範本。",
         "inLanguage": "zh-Hant-TW",
         "datePublished": "2026-10-07",
-        "dateModified": "2026-10-22",
+        "dateModified": "2026-11-12",
         "image": "https://keylyapp.com/assets/images/og-banner.png",
         "mainEntityOfPage": "https://keylyapp.com/guides/line-translation/",
         "author": {
@@ -88,6 +88,19 @@
     function trackDownload(label) {
       gtag('event', 'download_click', { event_category: 'engagement', event_label: label });
     }
+    function trackCtaView() {
+      if (!(window.location.hostname === 'keylyapp.com' || window.location.hostname === 'www.keylyapp.com') || !('IntersectionObserver' in window)) return;
+      var io = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (!entry.isIntersecting) return;
+          io.unobserve(entry.target);
+          var m = (entry.target.getAttribute('onclick') || '').match(/trackDownload\('([^']+)'\)/);
+          if (m) gtag('event', 'cta_view', { event_category: 'engagement', event_label: m[1] });
+        });
+      }, { threshold: 0.6 });
+      document.querySelectorAll('a[onclick*="trackDownload"]').forEach(function(el) { io.observe(el); });
+    }
+    document.addEventListener('DOMContentLoaded', trackCtaView);
     function trackLink(name, destination) {
       if (window.location.hostname === 'keylyapp.com' || window.location.hostname === 'www.keylyapp.com') {
         gtag('event', 'link_click', { event_category: 'engagement', event_label: name, destination: destination });
@@ -854,8 +867,8 @@
   <div class="page-wrapper">
     <p class="breadcrumb"><a href="/">Keyly</a> ／ <a href="/guides/" onclick="trackLink('guides_hub','/guides/')">使用指南</a> ／ LINE 翻譯</p>
     <div class="page-header">
-      <h1>LINE 翻譯怎麼用最快？英文、日文訊息複製就翻中文，打中文直接翻成對方的語言送出</h1>
-      <p class="page-meta">更新日期：2026 年 10 月 22 日 · 作者：Keyly 團隊</p>
+      <h1>LINE 翻譯怎麼用最快？中英翻譯、英文翻譯，複製就翻中文，打中文直接翻成對方的語言</h1>
+      <p class="page-meta">更新日期：2026 年 11 月 12 日 · 作者：Keyly 團隊</p>
     </div>
     <p class="hook-lede">在 LINE 跟外國朋友聊天、回海外客戶訊息、和代購賣家確認細節時，最麻煩的不是翻譯本身，而是在 LINE 和翻譯 App 之間來回切換。用 Keyly 注音鍵盤，對方傳來的訊息複製一下就在鍵盤上方看到中文；你直接在 LINE 輸入框打中文，一鍵就換成外語送出。</p>
     <div class="legal-content">
@@ -883,84 +896,34 @@
         </div>
       </div>
 
-      <h2>對方傳外語訊息？複製就自動翻成中文</h2>
-      <p>Keyly 的剪貼簿翻譯可以幫你看懂對方：在 LINE 長按對方的訊息 → 拷貝，再點輸入框切到 Keyly 鍵盤，翻譯卡會自動辨識語言，在鍵盤上方顯示中文。不用離開聊天室，可以一邊看譯文一邊打回覆。</p>
+      <h2>LINE 官方翻譯機器人和鍵盤翻譯，差在哪</h2>
+      <p>搜尋「LINE 翻譯」時，最常看到的是 LINE 官方翻譯機器人。它和鍵盤翻譯的差別，主要在「翻譯發生在哪裡」，以及「對方看不看得到」：</p>
       <div class="summary-box">
         <ul>
-          <li><strong>基本翻譯（iOS 26 以上）：</strong>用 Apple 的裝置端翻譯，在手機上完成，不扣 AI 額度。需要先在 Keyly App 下載語言包。</li>
-          <li><strong>AI 翻譯：</strong>語氣更自然、不用下載語言包，每次扣 1 次 AI 額度（Keyly Pro 不限次數）。iOS 26 以下的裝置會使用 AI 翻譯。</li>
-          <li><strong>看懂之後直接回：</strong>翻譯卡出現後，鍵盤指令列會把對方語言的翻譯指令排到最前面，打好中文點一下就翻回去。</li>
+          <li><strong>LINE 官方翻譯機器人（雙向翻譯）：</strong>機器人是一個 LINE 官方帳號，要先加為好友，再把它邀請進你和對方的聊天室。之後聊天室裡的訊息會由機器人雙向翻譯，譯文直接出現在聊天室，所有成員都看得到。每個機器人負責固定的語言組合，使用前請看該帳號的說明。</li>
+          <li><strong>鍵盤翻譯（Keyly）：</strong>在 LINE 輸入框切到 Keyly 鍵盤，對方訊息複製後在鍵盤上方翻成中文；你打好的中文按 AI 鍵翻成外語後直接填回輸入框。翻譯在你自己這端完成，不需要把任何帳號加進聊天室，對方只會收到你最後送出的那則訊息。</li>
         </ul>
       </div>
-      <p>第一次使用要先在 Keyly App 開啟剪貼簿翻譯，步驟請見〈<a href="/guides/how-to-use-keyly-clipboard-translation/" onclick="trackLink('guide_clipboard_translation','/guides/how-to-use-keyly-clipboard-translation/')">Keyly 剪貼簿翻譯怎麼設定？</a>〉；一來一回的完整流程請見〈<a href="/translation/" onclick="trackLink('translation_landing','/translation/')">雙向翻譯鍵盤</a>〉。</p>
+      <p>簡單說：雙方都同意讓機器人待在聊天室、語言組合也剛好有對應的機器人，用官方翻譯機器人很方便；不想把機器人拉進聊天室，或同時要跟好幾種語言的人聊天，鍵盤翻譯會比較順。重要訊息不論用哪一種，送出前都建議自己再看一眼。</p>
 
-      <h2>方法一：用內建 AI 翻譯</h2>
+      <h2>印尼文、越南文、泰文：跟看護、移工、外籍同事聊天</h2>
+      <p>家裡有外籍看護、工廠或餐飲店有移工、辦公室有東南亞同事時，對方常用 LINE 或 WhatsApp 傳訊息，語言多半是印尼文、越南文或泰文。同樣用鍵盤翻譯，不必另外開翻譯 App。</p>
       <div class="summary-box">
-        <ol>
-          <li><strong>切換到 Keyly 鍵盤：</strong>打開 LINE 聊天室，點輸入框後長按地球鍵切換到 Keyly。</li>
-          <li><strong>用注音打出中文：</strong>照平常的方式打好想說的話。</li>
-          <li><strong>點 AI 圖示選翻譯：</strong>點擊鍵盤工具列上的 AI 圖示，選擇翻譯，結果會直接取代輸入框裡的文字，確認後送出。</li>
-        </ol>
+        <ul>
+          <li><strong>看懂對方的訊息：</strong>Keyly 的翻譯卡支援把印尼文、越南文、泰文翻成中文，複製對方的訊息就會在鍵盤上方顯示譯文。支援語言請見〈<a href="/translation/" onclick="trackLink('translation_landing','/translation/')">雙向翻譯鍵盤</a>〉。</li>
+          <li><strong>回覆對方：</strong>把中文翻成印尼文、越南文或泰文，可以用上面方法二建立自訂 AI 指令，指定語言與語氣。</li>
+          <li><strong>句子要短、要具體：</strong>交代工作、看診時間、飲食或用藥提醒時，一句話只講一件事，日期、數字、地點寫清楚，翻出來才不容易誤會。</li>
+        </ul>
       </div>
-      <h3>翻譯前後示範</h3>
-      <div data-rewrite-film><script type="application/json">{"label": "示範：在 LINE 聊天室用 Keyly 注音鍵盤打中文，點 AI 鍵選「翻成英文」，英文直接填回輸入框後送出", "scenes": [{"chat": "Mike", "label": "", "input": "不好意思這麼晚回覆，報價單我明天中午前寄給你。", "output": "Sorry for the late reply. I'll send you the quotation by noon tomorrow.", "template": "翻成英文", "picker": ["翻成英文", "校對錯字", "吐槽一下", "長輩圖祝福語"], "history": [{"from": "them", "text": "Hi! This is Mike from Brightline."}, {"from": "me", "text": "Hi Mike, nice to meet you!"}, {"from": "them", "text": "Nice to meet you too 😊"}, {"from": "them", "text": "We are interested in 500 units."}, {"from": "me", "text": "Great, let me check with my team."}, {"from": "them", "text": "Thanks! Any update on the quotation?"}]}]}</script></div>
-      <p class="rwf-note">示意動畫，實際介面以 App 為準。</p>
-
-      <h2>方法二：用自訂 AI 指令，指定語言和語氣</h2>
-      <p>要翻成日文、韓文，或是希望英文聽起來更正式、更口語，可以在 Keyly 建立自己的翻譯指令。建立後一樣從鍵盤工具列一鍵套用。</p>
-      <div class="summary-box">
-        <ol>
-          <li><strong>進入建立畫面：</strong>打開 Keyly App，切換至底部分頁「AI 指令」，點擊「新增 AI 指令」。</li>
-          <li><strong>填寫指令欄位：</strong>「標題」輸入例如「翻成日文」，在「指令內容」貼上下方範本。</li>
-          <li><strong>測試預覽並儲存：</strong>在「測試預覽」輸入一句中文，點擊「執行 AI 預覽」確認效果後按「儲存」。</li>
-        </ol>
-      </div>
-
-      <h3>1. 中翻英（商務信件、客戶訊息）</h3>
+      <p>以下是泰文的指令範本，印尼文、越南文只要把語言名稱換掉即可：</p>
       <div class="variant-list">
         <div class="rewrite-card after">
-          <p class="label">指令內容範本</p>
-          <p class="text">請將原文翻譯成自然、得體的商務英文，語氣禮貌但不過度客套。保留原文的事實、數字、日期與人名，不要自行增加內容。直接輸出翻譯結果，不加前言、說明或引號。</p>
-          <button class="copy-btn" type="button" onclick="copyTemplate(this, 'translation_en_business')">一鍵複製</button>
+          <p class="label">指令內容範本（中翻泰）</p>
+          <p class="text">請將原文翻譯成自然、禮貌的泰文，語氣親切、清楚易懂。保留原文的事實、數字、日期與人名，不要自行增加內容。直接輸出翻譯結果，不加前言、說明或引號。</p>
+          <button class="copy-btn" type="button" onclick="copyTemplate(this, 'translation_th')">一鍵複製</button>
         </div>
       </div>
-
-      <h3>2. 中翻英（朋友聊天）</h3>
-      <div class="variant-list">
-        <div class="rewrite-card after">
-          <p class="label">指令內容範本</p>
-          <p class="text">請將原文翻譯成母語人士聊天時會用的自然口語英文，可以使用常見縮寫，但不要使用冷僻俚語。保留原意與語氣，不要自行增加內容。直接輸出翻譯結果，不加前言、說明或引號。</p>
-          <button class="copy-btn" type="button" onclick="copyTemplate(this, 'translation_en_casual')">一鍵複製</button>
-        </div>
-      </div>
-
-      <h3>3. 中翻日</h3>
-      <div class="variant-list">
-        <div class="rewrite-card after">
-          <p class="label">指令內容範本</p>
-          <p class="text">請將原文翻譯成自然的日文。對象不明時使用禮貌的です・ます體。保留原文的事實、數字、日期與人名，不要自行增加內容。直接輸出翻譯結果，不加前言、說明或引號。</p>
-          <button class="copy-btn" type="button" onclick="copyTemplate(this, 'translation_ja')">一鍵複製</button>
-        </div>
-      </div>
-
-      <h3>4. 中翻韓</h3>
-      <div class="variant-list">
-        <div class="rewrite-card after">
-          <p class="label">指令內容範本</p>
-          <p class="text">請將原文翻譯成自然的韓文。對象不明時使用禮貌的해요體。保留原文的事實、數字、日期與人名，不要自行增加內容。直接輸出翻譯結果，不加前言、說明或引號。</p>
-          <button class="copy-btn" type="button" onclick="copyTemplate(this, 'translation_ko')">一鍵複製</button>
-        </div>
-      </div>
-
-      <h3>5. 看懂對方的訊息（翻成中文）</h3>
-      <p>在 LINE 收到看不懂的訊息時，可以長按對方訊息選「複製」，貼到輸入框後套用這個指令，看完再刪掉即可。</p>
-      <div class="variant-list">
-        <div class="rewrite-card after">
-          <p class="label">指令內容範本</p>
-          <p class="text">請自動判斷原文語言，翻譯成自然的繁體中文，使用臺灣用語與全形標點符號。保留原文的事實、數字、日期與人名。直接輸出翻譯結果，不加前言、說明或引號。</p>
-          <button class="copy-btn" type="button" onclick="copyTemplate(this, 'translation_to_zh')">一鍵複製</button>
-        </div>
-      </div>
+      <p>醫療、用藥、合約或金額這類重要內容，AI 翻譯可能有誤，送出前請找懂該語言的人確認，或搭配圖片、手勢輔助溝通。</p>
 
       <div class="mid-cta">
         <p>複製好範本了？下載 Keyly 貼上就能用。</p>
@@ -1003,7 +966,7 @@
       <details class="faq">
         <summary>翻譯要付費嗎？</summary>
         <div class="faq-body">
-          <p>建立自訂 AI 指令免費，登入後可以領取 30 次 AI 使用額度免費試用。一般注音打字不需要 AI 額度。</p>
+          <p>建立自訂 AI 指令免費，登入後可以領取 20 次 AI 使用額度免費試用。一般注音打字不需要 AI 額度。</p>
         </div>
       </details>
       <details class="faq">

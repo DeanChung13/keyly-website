@@ -88,6 +88,19 @@
     function trackDownload(label) {
       gtag('event', 'download_click', { event_category: 'engagement', event_label: label });
     }
+    function trackCtaView() {
+      if (!(window.location.hostname === 'keylyapp.com' || window.location.hostname === 'www.keylyapp.com') || !('IntersectionObserver' in window)) return;
+      var io = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (!entry.isIntersecting) return;
+          io.unobserve(entry.target);
+          var m = (entry.target.getAttribute('onclick') || '').match(/trackDownload\('([^']+)'\)/);
+          if (m) gtag('event', 'cta_view', { event_category: 'engagement', event_label: m[1] });
+        });
+      }, { threshold: 0.6 });
+      document.querySelectorAll('a[onclick*="trackDownload"]').forEach(function(el) { io.observe(el); });
+    }
+    document.addEventListener('DOMContentLoaded', trackCtaView);
     function trackLink(name, destination) {
       if (window.location.hostname === 'keylyapp.com' || window.location.hostname === 'www.keylyapp.com') {
         gtag('event', 'link_click', { event_category: 'engagement', event_label: name, destination: destination });

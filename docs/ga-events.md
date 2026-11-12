@@ -51,6 +51,10 @@
 | `download_click` | `engagement` | `guide_polite_refusal_hero` / `_mid` / `_bottom` | 委婉拒絕頁三段 App Store CTA | `guides/iphone-ai-polite-refusal/index.html` |
 | `download_click` | `engagement` | `guide_ai_rewrite_top` / `guide_ai_rewrite_mid` / `guide_ai_rewrite_bottom` | AI 改寫教學頁三段 App Store 下載 CTA | `guides/how-to-use-keyly-ai-rewrite/index.html` |
 | `download_click` | `engagement` | `guide_custom_prompt_mid` / `guide_custom_prompt_bottom` | 自訂 Prompt 教學頁兩段 App Store 下載 CTA | `guides/iphone-custom-ai-prompt/index.html` |
+| `download_click` | `engagement` | `guide_leave_request_hero` / `_examples` / `_mid` / `_bottom` | 請假訊息頁四段 App Store CTA（`_examples` 在第一個範例卡後，2026-11-12 新增） | `guides/iphone-ai-leave-request/index.html` |
+| `cta_view` | `engagement` | 同該 CTA 的 `download_click` 標籤 | CTA 按鈕有 60% 進入視窗時送一次（僅 keylyapp.com；2026-11-12 起所有 Guide 頁與翻譯頁） | `guides/*/index.html` / `translation/index.html` |
+| `copy_template` | `engagement` | `leave_sick` / `leave_personal` / `leave_urgent` / `leave_half_day` | 請假訊息頁範例複製成功 | `guides/iphone-ai-leave-request/index.html` |
+| `copy_template` | `engagement` | `translation_th` | LINE 翻譯頁泰文指令範本複製成功 | `guides/line-translation/index.html` |
 | `link_click` | `engagement` | `guide_ai_rewrite` | Hub「Keyly 使用教學」與各 AI 情境頁前往 AI 改寫教學頁 | `guides/index.html` / `guides/*/index.html` |
 | `link_click` | `engagement` | `guide_custom_prompt` | Hub 與教學頁前往自訂 Prompt 教學頁 | `guides/index.html` / `guides/how-to-use-keyly-ai-rewrite/index.html` |
 | `copy_template` | `engagement` | (範本元素 ID，如 `prompt-story-1`, `prompt-cat-1` 等) | 自訂 Prompt 教學頁範本複製成功 | `guides/iphone-custom-ai-prompt/index.html` |
