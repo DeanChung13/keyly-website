@@ -114,7 +114,7 @@ Google 台灣自動完成（`hl=zh-TW&gl=tw`）、Google Trends（geo=TW、近 1
 ## 執行紀錄（2026-11-12）
 
 分支 `seo/conversion-iteration-2026-11`，commit `bc171c1`、`0e048eb`、`028f61c`。
-**尚未合併進 `main`、尚未部署。** 驗證：`npm run build`、`npm test`（16 項）、`npm run lint` 通過；
+**已於 2026-11-12 合併進 `main` 並部署。** 驗證：`npm run build`、`npm test`（16 項）、`npm run lint` 通過；
 未做瀏覽器實機與手機寬度檢視。
 
 ### 防守：既有頁
@@ -155,8 +155,8 @@ Google 台灣自動完成（`hl=zh-TW&gl=tw`）、Google Trends（geo=TW、近 1
 
 | # | 任務 | 狀態 | 何時 |
 |---|---|---|---|
-| 1 | 合併進 `main` 並部署（會觸發 IndexNow） | 待使用者確認 | 現在 |
-| 2 | 部署後確認 5 個新頁回 200、sitemap 已含新網址，並做 URL Inspection | 未開始 | 部署後 |
+| 1 | 合併進 `main` 並部署（會觸發 IndexNow） | 已完成（2026-11-12，`4400797`，部署成功） | — |
+| 2 | 部署後確認 5 個新頁回 200、sitemap 已含新網址，並做 URL Inspection | 200 與 sitemap 已確認（2026-11-12）；URL Inspection 未做 | 部署後數日 |
 | 3 | 在 GA4 確認 `cta_view` 有進來（本機不會送，只能上線後驗證） | 未開始 | 部署後 1～2 天 |
 | 4 | 修 `/go/` 代碼過長：`guide_translation`（17 字元）與 `guide_translation_compare`（25 字元）超過白名單 16 字元上限，被改記成 `threads`。已改為 `guide_line_tr`、`guide_tr_compare`；這兩頁在 App Store Connect 的來源數據從部署日起算 | 已完成（2026-11-12） | — |
 | 5 | 初步讀數：5 個新頁是否已索引、有無曝光；請假頁 `cta_view` 與 `download_click` | 未開始 | 約 2026-11-26 |
