@@ -158,7 +158,7 @@ Google 台灣自動完成（`hl=zh-TW&gl=tw`）、Google Trends（geo=TW、近 1
 | 1 | 合併進 `main` 並部署（會觸發 IndexNow） | 待使用者確認 | 現在 |
 | 2 | 部署後確認 5 個新頁回 200、sitemap 已含新網址，並做 URL Inspection | 未開始 | 部署後 |
 | 3 | 在 GA4 確認 `cta_view` 有進來（本機不會送，只能上線後驗證） | 未開始 | 部署後 1～2 天 |
-| 4 | 修 `/go/` 代碼白名單：上限 16 字元，`guide_translation`（17 字元）被擋，`line-translation` 三個下載按鈕的來源代碼因此失效 | 待使用者決定 | — |
+| 4 | 修 `/go/` 代碼過長：`guide_translation`（17 字元）與 `guide_translation_compare`（25 字元）超過白名單 16 字元上限，被改記成 `threads`。已改為 `guide_line_tr`、`guide_tr_compare`；這兩頁在 App Store Connect 的來源數據從部署日起算 | 已完成（2026-11-12） | — |
 | 5 | 初步讀數：5 個新頁是否已索引、有無曝光；請假頁 `cta_view` 與 `download_click` | 未開始 | 約 2026-11-26 |
 | 6 | 28 天驗收：用「落地頁 × 下載點擊」表決定各頁留下、改 CTA 或換掉 | 未開始 | 最早 2026-12-12 |
 | 7 | 新頁待確認的描述：App 是否內建印尼文／越南文／泰文回覆指令；WhatsApp、Zalo、穆斯林飲食、佛曆等背景敘述未另查來源 | 待使用者確認 | — |
