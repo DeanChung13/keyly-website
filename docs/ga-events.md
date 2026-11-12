@@ -55,6 +55,12 @@
 | `cta_view` | `engagement` | 同該 CTA 的 `download_click` 標籤 | CTA 按鈕有 60% 進入視窗時送一次（僅 keylyapp.com；2026-11-12 起所有 Guide 頁與翻譯頁） | `guides/*/index.html` / `translation/index.html` |
 | `copy_template` | `engagement` | `leave_sick` / `leave_personal` / `leave_urgent` / `leave_half_day` | 請假訊息頁範例複製成功 | `guides/iphone-ai-leave-request/index.html` |
 | `copy_template` | `engagement` | `translation_th` | LINE 翻譯頁泰文指令範本複製成功 | `guides/line-translation/index.html` |
+| `download_click` / `cta_view` | `engagement` | `guide_line_id_hero` / `_mid` / `_bottom` | LINE 印尼文翻譯怎麼用頁三段 App Store CTA（2026-11-12 新增） | `guides/line-indonesian-translation/index.html` |
+| `download_click` / `cta_view` | `engagement` | `guide_line_vi_hero` / `_mid` / `_bottom` | LINE 越南文翻譯怎麼用頁三段 App Store CTA（2026-11-12 新增） | `guides/line-vietnamese-translation/index.html` |
+| `download_click` / `cta_view` | `engagement` | `guide_line_th_hero` / `_mid` / `_bottom` | LINE 泰文翻譯怎麼用頁三段 App Store CTA（2026-11-12 新增） | `guides/line-thai-translation/index.html` |
+| `download_click` / `cta_view` | `engagement` | `guide_en_reply_hero` / `_mid` / `_bottom` | 回覆客戶、主管的英文怎麼寫頁三段 App Store CTA（2026-11-12 新增） | `guides/english-work-reply/index.html` |
+| `download_click` / `cta_view` | `engagement` | `guide_interview_hero` / `_mid` / `_bottom` | 面試邀約怎麼回覆頁三段 App Store CTA（2026-11-12 新增） | `guides/interview-reply/index.html` |
+| `copy_template` | `engagement` | `prompt_line_id` / `prompt_line_vi` / `prompt_line_th` / `prompt_en_reply`、`line_id_1`～`8`、`line_vi_1`～`8`、`line_th_1`～`8`、`en_reply_1`～`8`、`interview_1`～`8` | 五個新 Guide 頁的指令範本與句子複製成功 | `guides/line-*-translation/`、`guides/english-work-reply/`、`guides/interview-reply/` |
 | `link_click` | `engagement` | `guide_ai_rewrite` | Hub「Keyly 使用教學」與各 AI 情境頁前往 AI 改寫教學頁 | `guides/index.html` / `guides/*/index.html` |
 | `link_click` | `engagement` | `guide_custom_prompt` | Hub 與教學頁前往自訂 Prompt 教學頁 | `guides/index.html` / `guides/how-to-use-keyly-ai-rewrite/index.html` |
 | `copy_template` | `engagement` | (範本元素 ID，如 `prompt-story-1`, `prompt-cat-1` 等) | 自訂 Prompt 教學頁範本複製成功 | `guides/iphone-custom-ai-prompt/index.html` |

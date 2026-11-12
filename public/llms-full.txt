@@ -23,6 +23,11 @@ The public website content is bilingual:
 - Guide — Double Pinyin (Shuangpin) input on iPhone (Traditional Chinese): https://keylyapp.com/guides/iphone-double-pinyin/
 - Guide — iPhone custom AI prompt keyboard tutorial and templates (Traditional Chinese): https://keylyapp.com/guides/iphone-custom-ai-prompt/
 - Guide — LINE translation with the Keyly zhuyin keyboard (Traditional Chinese): https://keylyapp.com/guides/line-translation/
+- Guide — LINE Indonesian translation for talking with caregivers (Traditional Chinese): https://keylyapp.com/guides/line-indonesian-translation/
+- Guide — LINE Vietnamese translation for coworkers and family (Traditional Chinese): https://keylyapp.com/guides/line-vietnamese-translation/
+- Guide — LINE Thai translation for travel bookings and coworkers (Traditional Chinese): https://keylyapp.com/guides/line-thai-translation/
+- Guide — Replying to clients and managers in English, with examples (Traditional Chinese): https://keylyapp.com/guides/english-work-reply/
+- Guide — Interview invitation and job offer reply examples (Traditional Chinese): https://keylyapp.com/guides/interview-reply/
 - Guide — iPhone translation keyboard comparison (Traditional Chinese): https://keylyapp.com/guides/iphone-translation-keyboard-comparison/
 - Guide — How to use Keyly AI rewrite: 30-second quick start (Traditional Chinese): https://keylyapp.com/guides/how-to-use-keyly-ai-rewrite/
 - Guide — Summarizing long LINE messages into bullet points with an AI keyboard (Traditional Chinese): https://keylyapp.com/guides/iphone-ai-message-summary/
