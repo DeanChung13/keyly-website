@@ -181,9 +181,10 @@ function Hero() {
 
           {/* Text Content */}
           <div className="lg:col-span-6 text-center lg:text-left mb-16 lg:mb-0 z-10">
+            {/* 不要把 opacity 設成 0：Hero 文字是 LCP，SSR 輸出必須無 JS 也可見 */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
+              initial={{ y: 20 }}
+              animate={{ y: 0 }}
               transition={{ duration: 0.5 }}
             >
               <div className="text-sm font-semibold tracking-[0.08em] text-text-secondary/80 mb-4">

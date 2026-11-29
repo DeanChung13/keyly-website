@@ -6,6 +6,28 @@ export default function CustomPromptsFilm({ locale = 'zh' }: { locale?: 'zh' | '
   
   const [reduceMotion, setReduceMotion] = useState(false);
   const [isPlaying, setIsPlaying] = useState(true);
+  // 接近可視區域才掛載 <source>，避免首屏就下載整支影片
+  const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    const video = ref.current;
+    if (!video) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      setInView(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setInView(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '200px' },
+    );
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     if (typeof window !== 'undefined' && window.matchMedia) {
@@ -22,9 +44,14 @@ export default function CustomPromptsFilm({ locale = 'zh' }: { locale?: 'zh' | '
     }
   }, []);
   
+  // <source> 剛掛載時要 load() 一次，瀏覽器才會開始載入
+  useEffect(() => {
+    if (inView) ref.current?.load();
+  }, [inView]);
+
   useEffect(() => {
     const video = ref.current;
-    if (!video) return;
+    if (!video || !inView) return;
     
     if (isPlaying) {
       const playPromise = video.play();
@@ -36,7 +63,7 @@ export default function CustomPromptsFilm({ locale = 'zh' }: { locale?: 'zh' | '
     } else {
       video.pause();
     }
-  }, [isPlaying]);
+  }, [isPlaying, inView]);
 
   const basename = locale === 'en' ? 'custom-en' : 'custom-zh';
   const isEn = locale === 'en';
@@ -52,17 +79,21 @@ export default function CustomPromptsFilm({ locale = 'zh' }: { locale?: 'zh' | '
         <video 
           ref={ref}
           className="absolute top-0 left-0 w-full h-full object-cover"
-          autoPlay={!reduceMotion}
+          autoPlay={!reduceMotion && inView}
           muted 
           loop 
           playsInline 
-          preload="metadata" 
-          poster={`/videos/${basename}.jpg`}
+          preload="none" 
+          poster={`/videos/${basename}.webp`}
           aria-label={isEn ? 'Keyly Custom Prompt Demo' : 'Keyly 自訂指令示範'}
         >
           {/* mp4 檔案比 webm 小（814 KB vs 1.1 MB），放前面讓瀏覽器優先選它 */}
-          <source src={`/videos/${basename}.mp4`} type="video/mp4" />
-          <source src={`/videos/${basename}.webm`} type="video/webm" />
+          {inView && (
+            <>
+              <source src={`/videos/${basename}.mp4`} type="video/mp4" />
+              <source src={`/videos/${basename}.webm`} type="video/webm" />
+            </>
+          )}
         </video>
         
         {/* 參考 mimic-website 的 FilmVideo：白色膠囊＋品牌色圓形圖示＋文字 */}

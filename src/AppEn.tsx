@@ -173,7 +173,7 @@ function Hero() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         <div className="lg:grid lg:grid-cols-12 lg:gap-16 items-center">
           <div className="lg:col-span-6 text-center lg:text-left mb-16 lg:mb-0 z-10">
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
+            <motion.div initial={{ y: 20 }} animate={{ y: 0 }} transition={{ duration: 0.5 }}>
               <div className="text-sm font-semibold tracking-[0.08em] text-text-secondary/80 mb-4">
                 AI keyboard for iPhone · also supports Zhuyin
               </div>
