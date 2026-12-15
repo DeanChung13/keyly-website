@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>複製範例並回到 Keyly｜Keyly</title>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-C51YGT0TVX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: #0D142E;
+      color: #E6EBF2;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100dvh;
+      padding: 24px;
+    }
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 24px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    .badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(71, 158, 209, 0.16);
+      color: #7CC4EE;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    .desc {
+      margin: 0 0 24px;
+      font-size: 18px;
+      line-height: 1.6;
+      color: #F1F5F9;
+      font-weight: 500;
+    }
+    .primary-btn {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      min-height: 58px;
+      padding: 16px 20px;
+      border: 0;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #3B82F6, #479ED1);
+      color: #FFFFFF;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(59, 130, 246, 0.35);
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+    .primary-btn:active {
+      transform: scale(0.98);
+      opacity: 0.92;
+    }
+    .hint {
+      margin: 16px 0 0;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #94A3B8;
+    }
+    .manual-box {
+      display: none;
+      margin-top: 18px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      text-align: left;
+    }
+    .manual-box p {
+      margin: 0 0 8px;
+      font-size: 13px;
+      color: #CBD5E1;
+    }
+    .manual-sample {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: #0B1120;
+      color: #F8FAFC;
+      font-size: 14px;
+      user-select: all;
+      -webkit-user-select: all;
+    }
+    .desktop-msg {
+      display: none;
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.6;
+      color: #CBD5E1;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <noscript>
+      <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #F1F5F9;">
+        請用 iPhone 從 Keyly App 打開這一頁
+      </p>
+    </noscript>
+
+    <div id="ios-ui" style="display: none;">
+      <div class="badge" id="badge-text">Keyly 剪貼簿翻譯設定</div>
+      <p class="desc" id="desc-text"></p>
+      <button type="button" class="primary-btn" id="copy-btn"></button>
+      <p class="hint" id="hint-text"></p>
+      <div class="manual-box" id="manual-box">
+        <p id="manual-label"></p>
+        <input type="text" readonly class="manual-sample" id="manual-input" value="Hi! Nice to meet you. How's your day going?">
+      </div>
+    </div>
+
+    <p class="desktop-msg" id="desktop-msg"></p>
+  </main>
+
+  <script>
+    (function() {
+      var SAMPLE = "Hi! Nice to meet you. How's your day going?";
+      var DEEP_LINK = 'keyly://clipboard-setup';
+      var params = new URLSearchParams(window.location.search || '');
+      var isEn = params.get('lang') === 'en';
+      var rawSrc = params.get('src') || '';
+      var src = /^[a-z0-9_-]{1,24}$/.test(rawSrc) ? rawSrc : 'unknown';
+
+      var COPY = isEn
+        ? {
+            title: 'Copy Sample & Return to Keyly｜Keyly',
+            badge: 'Keyly Clipboard Translation Setup',
+            desc: 'Tap the button to copy a sample English sentence and return to Keyly. When prompted in Keyly, tap "Allow Paste".',
+            btn: 'Copy and return to Keyly',
+            hint: 'If you don\'t return to Keyly automatically, tap "◀ Keyly" at the top left.',
+            manualLabel: 'Automatic copy failed. Please copy the sentence below and return to Keyly:',
+            desktop: 'Please open this page on your iPhone from the Keyly app.'
+          }
+        : {
+            title: '複製範例並回到 Keyly｜Keyly',
+            badge: 'Keyly 剪貼簿翻譯設定',
+            desc: '按下按鈕，會複製一句範例英文並回到 Keyly。回到 Keyly 跳出詢問時，請按「允許貼上」。',
+            btn: '複製並回到 Keyly',
+            hint: '如果沒有回到 Keyly，請點左上角的「◀ Keyly」',
+            manualLabel: '無法自動複製，請手動複製下方句子後回到 Keyly：',
+            desktop: '請用 iPhone 從 Keyly App 打開這一頁'
+          };
+
+      document.documentElement.lang = isEn ? 'en' : 'zh-TW';
+      document.title = COPY.title;
+
+      var hostname = window.location.hostname;
+      var gaEnabled = hostname === 'keylyapp.com' || hostname === 'www.keylyapp.com';
+      if (gaEnabled) {
+        gtag('js', new Date());
+        gtag('config', 'G-C51YGT0TVX');
+        gtag('event', 'paste_setup_view', {
+          event_category: 'onboarding',
+          src: src
+        });
+      }
+
+      function trackCopy(result) {
+        if (!gaEnabled) return;
+        gtag('event', 'paste_setup_copy', {
+          event_category: 'onboarding',
+          src: src,
+          result: result
+        });
+      }
+
+      var ua = navigator.userAgent || '';
+      var isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+      var iosUi = document.getElementById('ios-ui');
+      var desktopMsg = document.getElementById('desktop-msg');
+
+      if (!isIOS) {
+        desktopMsg.textContent = COPY.desktop;
+        desktopMsg.style.display = 'block';
+        return;
+      }
+
+      document.getElementById('badge-text').textContent = COPY.badge;
+      document.getElementById('desc-text').textContent = COPY.desc;
+      document.getElementById('copy-btn').textContent = COPY.btn;
+      document.getElementById('hint-text').textContent = COPY.hint;
+      document.getElementById('manual-label').textContent = COPY.manualLabel;
+      iosUi.style.display = 'block';
+
+      function legacyCopy(text) {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '-9999px';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          ta.setSelectionRange(0, text.length);
+          var ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          return !!ok;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function onCopySuccess() {
+        trackCopy('ok');
+        window.location.href = DEEP_LINK;
+      }
+
+      function onCopyFail() {
+        trackCopy('fail');
+        document.getElementById('manual-box').style.display = 'block';
+      }
+
+      document.getElementById('copy-btn').addEventListener('click', function() {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(SAMPLE).then(onCopySuccess, function() {
+            if (legacyCopy(SAMPLE)) {
+              onCopySuccess();
+            } else {
+              onCopyFail();
+            }
+          });
+        } else if (legacyCopy(SAMPLE)) {
+          onCopySuccess();
+        } else {
+          onCopyFail();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -47,6 +47,7 @@ export default defineConfig({
           guidesInterviewReply: path.resolve(__dirname, 'guides/interview-reply/index.html'),
           translation: path.resolve(__dirname, 'translation/index.html'),
           go: path.resolve(__dirname, 'go/index.html'),
+          pasteSetup: path.resolve(__dirname, 'paste-setup/index.html'),
           notFound: path.resolve(__dirname, '404.html'),
         },
       },
