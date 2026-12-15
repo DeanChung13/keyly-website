@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#F2F6FC" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0B1226" media="(prefers-color-scheme: dark)">
   <title>複製範例並回到 Keyly｜Keyly</title>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-C51YGT0TVX"></script>
@@ -12,132 +14,508 @@
     function gtag(){dataLayer.push(arguments);}
   </script>
   <style>
+    :root {
+      --bg-base: #F2F6FC;
+      --bg-glow-1: rgba(56, 199, 186, 0.16);
+      --bg-glow-2: rgba(71, 158, 209, 0.16);
+      --card-bg: #FFFFFF;
+      --card-border: rgba(15, 23, 42, 0.08);
+      --card-shadow: 0 18px 44px rgba(15, 23, 42, 0.08), 0 2px 8px rgba(15, 23, 42, 0.04);
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --badge-bg: rgba(14, 165, 233, 0.10);
+      --badge-border: rgba(14, 165, 233, 0.22);
+      --badge-text: #0369A1;
+      --sample-bg: #F8FAFC;
+      --sample-border: rgba(15, 23, 42, 0.10);
+      --sample-tag-bg: rgba(15, 23, 42, 0.06);
+      --sample-tag-text: #475569;
+      --step-num-bg: #EFF6FF;
+      --step-num-text: #1D4ED8;
+      --step-num-border: rgba(37, 99, 235, 0.18);
+      --pill-bg: rgba(0, 122, 255, 0.10);
+      --pill-border: rgba(0, 122, 255, 0.22);
+      --pill-text: #0066CC;
+      --divider: rgba(15, 23, 42, 0.08);
+      --kbd-bg: #F1F5F9;
+      --kbd-border: rgba(15, 23, 42, 0.12);
+      --kbd-text: #334155;
+      --btn-shadow: 0 10px 24px rgba(37, 99, 235, 0.28);
+      --btn-copied-shadow: 0 10px 24px rgba(22, 163, 74, 0.26);
+      --warn-bg: #FEF2F2;
+      --warn-border: rgba(220, 38, 38, 0.24);
+      --warn-text: #991B1B;
+      --input-bg: #FFFFFF;
+      --input-border: rgba(15, 23, 42, 0.16);
+      --input-text: #0F172A;
+      --focus-ring: #0284C7;
+      --desktop-icon-bg: rgba(14, 165, 233, 0.10);
+      --desktop-icon-color: #0284C7;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-base: #0B1226;
+        --bg-glow-1: rgba(56, 199, 186, 0.14);
+        --bg-glow-2: rgba(59, 130, 246, 0.16);
+        --card-bg: #131C36;
+        --card-border: rgba(148, 163, 184, 0.16);
+        --card-shadow: 0 24px 56px rgba(0, 0, 0, 0.48);
+        --text-primary: #F8FAFC;
+        --text-secondary: #CBD5E1;
+        --text-muted: #94A3B8;
+        --badge-bg: rgba(56, 189, 248, 0.14);
+        --badge-border: rgba(56, 189, 248, 0.28);
+        --badge-text: #7DD3FC;
+        --sample-bg: rgba(15, 23, 42, 0.65);
+        --sample-border: rgba(148, 163, 184, 0.18);
+        --sample-tag-bg: rgba(148, 163, 184, 0.16);
+        --sample-tag-text: #CBD5E1;
+        --step-num-bg: rgba(59, 130, 246, 0.18);
+        --step-num-text: #93C5FD;
+        --step-num-border: rgba(96, 165, 250, 0.28);
+        --pill-bg: rgba(56, 189, 248, 0.16);
+        --pill-border: rgba(56, 189, 248, 0.30);
+        --pill-text: #7DD3FC;
+        --divider: rgba(148, 163, 184, 0.16);
+        --kbd-bg: rgba(30, 41, 59, 0.9);
+        --kbd-border: rgba(148, 163, 184, 0.24);
+        --kbd-text: #E2E8F0;
+        --btn-shadow: 0 12px 28px rgba(37, 99, 235, 0.36);
+        --btn-copied-shadow: 0 12px 28px rgba(22, 163, 74, 0.32);
+        --warn-bg: rgba(127, 29, 29, 0.28);
+        --warn-border: rgba(248, 113, 113, 0.35);
+        --warn-text: #FECACA;
+        --input-bg: #0B1120;
+        --input-border: rgba(148, 163, 184, 0.30);
+        --input-text: #F8FAFC;
+        --focus-ring: #38BDF8;
+        --desktop-icon-bg: rgba(56, 189, 248, 0.14);
+        --desktop-icon-color: #38BDF8;
+      }
+    }
+
     * { box-sizing: border-box; }
+
     html, body {
       margin: 0;
       padding: 0;
       min-height: 100%;
-      background-color: #0D142E;
-      color: #E6EBF2;
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
+
     body {
       display: flex;
       justify-content: center;
       align-items: center;
       min-height: 100dvh;
-      padding: 24px;
+      padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+      background-image:
+        radial-gradient(600px circle at 12% 8%, var(--bg-glow-1), transparent 60%),
+        radial-gradient(560px circle at 88% 14%, var(--bg-glow-2), transparent 60%);
     }
+
     .card {
       width: 100%;
-      max-width: 420px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 24px;
-      padding: 32px 24px;
-      text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      max-width: 416px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 28px;
+      padding: 24px 20px 20px;
+      box-shadow: var(--card-shadow);
     }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #38C7BA 0%, #2563EB 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.22);
+    }
+
     .badge {
-      display: inline-block;
-      padding: 5px 12px;
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 11px;
       border-radius: 999px;
-      background: rgba(71, 158, 209, 0.16);
-      color: #7CC4EE;
-      font-size: 13px;
+      background: var(--badge-bg);
+      border: 1px solid var(--badge-border);
+      color: var(--badge-text);
+      font-size: 12.5px;
       font-weight: 600;
-      margin-bottom: 16px;
+      letter-spacing: 0.01em;
     }
-    .desc {
-      margin: 0 0 24px;
-      font-size: 18px;
-      line-height: 1.6;
-      color: #F1F5F9;
-      font-weight: 500;
+
+    .title {
+      margin: 0 0 14px;
+      font-size: 22px;
+      line-height: 1.3;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
     }
+
+    .sample-preview {
+      margin: 0 0 16px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: var(--sample-bg);
+      border: 1px solid var(--sample-border);
+    }
+
+    .sample-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .sample-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .lang-tag {
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--sample-tag-bg);
+      color: var(--sample-tag-text);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .sample-text {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.45;
+      font-weight: 600;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+
+    .steps {
+      list-style: none;
+      margin: 0 0 18px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14.5px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+
+    .step-num {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      margin-top: 1px;
+      border-radius: 999px;
+      background: var(--step-num-bg);
+      border: 1px solid var(--step-num-border);
+      color: var(--step-num-text);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .inline-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 8px;
+      margin: 0 3px;
+      border-radius: 7px;
+      background: var(--pill-bg);
+      border: 1px solid var(--pill-border);
+      color: var(--pill-text);
+      font-size: 13.5px;
+      font-weight: 700;
+      vertical-align: baseline;
+    }
+
     .primary-btn {
       display: flex;
       justify-content: center;
       align-items: center;
+      gap: 9px;
       width: 100%;
-      min-height: 58px;
-      padding: 16px 20px;
+      min-height: 56px;
+      padding: 14px 20px;
       border: 0;
       border-radius: 16px;
-      background: linear-gradient(135deg, #3B82F6, #479ED1);
+      background: linear-gradient(135deg, #007AFF 0%, #2563EB 100%);
       color: #FFFFFF;
-      font-size: 18px;
+      font-family: inherit;
+      font-size: 17px;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 10px 24px rgba(59, 130, 246, 0.35);
+      box-shadow: var(--btn-shadow);
       -webkit-tap-highlight-color: transparent;
-      transition: transform 0.12s ease, opacity 0.12s ease;
+      transition: transform 0.16s ease, box-shadow 0.18s ease, background 0.18s ease, opacity 0.16s ease;
     }
+
+    .primary-btn:hover {
+      opacity: 0.96;
+    }
+
     .primary-btn:active {
-      transform: scale(0.98);
+      transform: scale(0.985);
       opacity: 0.92;
     }
-    .hint {
-      margin: 16px 0 0;
+
+    .primary-btn:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 3px;
+    }
+
+    .primary-btn.is-copied {
+      background: linear-gradient(135deg, #16A34A 0%, #15803D 100%);
+      box-shadow: var(--btn-copied-shadow);
+    }
+
+    .hint-bar {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--divider);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
       font-size: 13px;
       line-height: 1.5;
-      color: #94A3B8;
+      color: var(--text-muted);
+      text-align: center;
     }
+
+    .hint-bar p {
+      margin: 0;
+    }
+
+    .kbd-chip {
+      display: inline-block;
+      padding: 1px 7px;
+      margin: 0 2px;
+      border-radius: 6px;
+      background: var(--kbd-bg);
+      border: 1px solid var(--kbd-border);
+      color: var(--kbd-text);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
     .manual-box {
       display: none;
-      margin-top: 18px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: rgba(15, 23, 42, 0.7);
-      border: 1px solid rgba(148, 163, 184, 0.3);
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
       text-align: left;
     }
-    .manual-box p {
-      margin: 0 0 8px;
+
+    .manual-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 10px;
       font-size: 13px;
-      color: #CBD5E1;
+      line-height: 1.45;
+      font-weight: 600;
+      color: var(--warn-text);
     }
+
     .manual-sample {
       width: 100%;
-      padding: 10px;
-      border-radius: 8px;
-      border: 1px solid rgba(148, 163, 184, 0.35);
-      background: #0B1120;
-      color: #F8FAFC;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--input-border);
+      background: var(--input-bg);
+      color: var(--input-text);
+      font-family: inherit;
       font-size: 14px;
+      font-weight: 500;
       user-select: all;
       -webkit-user-select: all;
     }
-    .desktop-msg {
+
+    .manual-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--pill-text);
+      text-decoration: none;
+    }
+
+    .manual-link:hover {
+      text-decoration: underline;
+    }
+
+    .desktop-box {
       display: none;
+      text-align: center;
+      padding: 12px 4px;
+    }
+
+    .desktop-icon {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 14px;
+      border-radius: 16px;
+      background: var(--desktop-icon-bg);
+      color: var(--desktop-icon-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .desktop-msg {
+      margin: 0 0 6px;
+      font-size: 18px;
+      line-height: 1.45;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .desktop-sub {
       margin: 0;
-      font-size: 17px;
-      line-height: 1.6;
-      color: #CBD5E1;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .primary-btn {
+        transition: none;
+      }
+      .primary-btn:active {
+        transform: none;
+      }
     }
   </style>
 </head>
 <body>
   <main class="card">
     <noscript>
-      <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #F1F5F9;">
-        請用 iPhone 從 Keyly App 打開這一頁
-      </p>
+      <div style="text-align: center; padding: 12px 4px;">
+        <p style="margin: 0; font-size: 17px; line-height: 1.6; font-weight: 600;">
+          請用 iPhone 從 Keyly App 打開這一頁
+        </p>
+      </div>
     </noscript>
 
     <div id="ios-ui" style="display: none;">
-      <div class="badge" id="badge-text">Keyly 剪貼簿翻譯設定</div>
-      <p class="desc" id="desc-text"></p>
-      <button type="button" class="primary-btn" id="copy-btn"></button>
-      <p class="hint" id="hint-text"></p>
+      <div class="brand-row">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="5" width="20" height="14" rx="3"></rect>
+            <path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"></path>
+          </svg>
+        </div>
+        <span class="badge" id="badge-text">Keyly 剪貼簿翻譯設定</span>
+      </div>
+
+      <h1 class="title" id="title-text">一鍵複製並回到 Keyly</h1>
+
+      <div class="sample-preview">
+        <div class="sample-header">
+          <span class="sample-label">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m5 8 6 6"></path>
+              <path d="m4 14 6-6 2-3"></path>
+              <path d="M2 5h12"></path>
+              <path d="M7 2h1"></path>
+              <path d="m22 22-5-10-5 10"></path>
+              <path d="M14 18h6"></path>
+            </svg>
+            <span id="sample-label-text">將複製這句範例英文</span>
+          </span>
+          <span class="lang-tag">EN</span>
+        </div>
+        <p class="sample-text">Hi! Nice to meet you. How's your day going?</p>
+      </div>
+
+      <ol class="steps">
+        <li class="step-item">
+          <span class="step-num" aria-hidden="true">1</span>
+          <span id="step1-text">點擊下方按鈕，自動複製並跳回 Keyly</span>
+        </li>
+        <li class="step-item">
+          <span class="step-num" aria-hidden="true">2</span>
+          <span id="step2-text"></span>
+        </li>
+      </ol>
+
+      <button type="button" class="primary-btn" id="copy-btn" aria-live="polite">
+        <span id="btn-icon" aria-hidden="true" style="display: inline-flex;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+            <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+          </svg>
+        </span>
+        <span id="btn-label">複製並回到 Keyly</span>
+      </button>
+
+      <div class="hint-bar">
+        <p id="hint-text"></p>
+      </div>
+
       <div class="manual-box" id="manual-box">
-        <p id="manual-label"></p>
+        <div class="manual-head">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px;">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" x2="12" y1="8" y2="12"></line>
+            <line x1="12" x2="12.01" y1="16" y2="16"></line>
+          </svg>
+          <span id="manual-label"></span>
+        </div>
         <input type="text" readonly class="manual-sample" id="manual-input" value="Hi! Nice to meet you. How's your day going?">
+        <a class="manual-link" id="manual-link" href="keyly://clipboard-setup"></a>
       </div>
     </div>
 
-    <p class="desktop-msg" id="desktop-msg"></p>
+    <div class="desktop-box" id="desktop-box">
+      <div class="desktop-icon" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect width="14" height="20" x="5" y="2" rx="2" ry="2"></rect>
+          <path d="M12 18h.01"></path>
+        </svg>
+      </div>
+      <p class="desktop-msg" id="desktop-msg"></p>
+      <p class="desktop-sub" id="desktop-sub"></p>
+    </div>
   </main>
 
   <script>
@@ -152,21 +530,41 @@
       var COPY = isEn
         ? {
             title: 'Copy Sample & Return to Keyly｜Keyly',
-            badge: 'Keyly Clipboard Translation Setup',
-            desc: 'Tap the button to copy a sample English sentence and return to Keyly. When prompted in Keyly, tap "Allow Paste".',
+            badge: 'Keyly Clipboard Setup',
+            heading: 'Copy & Return to Keyly',
+            sampleLabel: 'Sample text to copy',
+            step1: 'Tap the button below to copy and switch back to Keyly.',
+            step2Before: 'When Keyly asks for permission, tap ',
+            step2Pill: 'Allow Paste',
+            step2After: '.',
             btn: 'Copy and return to Keyly',
-            hint: 'If you don\'t return to Keyly automatically, tap "◀ Keyly" at the top left.',
-            manualLabel: 'Automatic copy failed. Please copy the sentence below and return to Keyly:',
-            desktop: 'Please open this page on your iPhone from the Keyly app.'
+            btnCopied: 'Copied! Returning to Keyly…',
+            hintBefore: 'Not redirected? Tap ',
+            hintChip: '◀ Keyly',
+            hintAfter: ' at the top left.',
+            manualLabel: 'Automatic copy failed. Copy the sentence below, then return to Keyly:',
+            manualLink: 'Open Keyly →',
+            desktop: 'Please open this page on your iPhone from the Keyly app.',
+            desktopSub: 'This helper page only works during Keyly clipboard setup on iOS.'
           }
         : {
             title: '複製範例並回到 Keyly｜Keyly',
             badge: 'Keyly 剪貼簿翻譯設定',
-            desc: '按下按鈕，會複製一句範例英文並回到 Keyly。回到 Keyly 跳出詢問時，請按「允許貼上」。',
+            heading: '一鍵複製並回到 Keyly',
+            sampleLabel: '將複製這句範例英文',
+            step1: '點下方按鈕，複製範例並自動跳回 Keyly',
+            step2Before: '回到 Keyly 跳出詢問時，請按',
+            step2Pill: '允許貼上',
+            step2After: '',
             btn: '複製並回到 Keyly',
-            hint: '如果沒有回到 Keyly，請點左上角的「◀ Keyly」',
+            btnCopied: '已複製，正在返回 Keyly…',
+            hintBefore: '如果沒有回到 Keyly，請點左上角的 ',
+            hintChip: '◀ Keyly',
+            hintAfter: '',
             manualLabel: '無法自動複製，請手動複製下方句子後回到 Keyly：',
-            desktop: '請用 iPhone 從 Keyly App 打開這一頁'
+            manualLink: '手動複製完成，前往 Keyly →',
+            desktop: '請用 iPhone 從 Keyly App 打開這一頁',
+            desktopSub: '此輔助頁面僅供 iOS 版 Keyly 設定剪貼簿翻譯權限使用。'
           };
 
       document.documentElement.lang = isEn ? 'en' : 'zh-TW';
@@ -196,19 +594,49 @@
       var isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
       var iosUi = document.getElementById('ios-ui');
-      var desktopMsg = document.getElementById('desktop-msg');
+      var desktopBox = document.getElementById('desktop-box');
 
       if (!isIOS) {
-        desktopMsg.textContent = COPY.desktop;
-        desktopMsg.style.display = 'block';
+        document.getElementById('desktop-msg').textContent = COPY.desktop;
+        document.getElementById('desktop-sub').textContent = COPY.desktopSub;
+        desktopBox.style.display = 'block';
         return;
       }
 
       document.getElementById('badge-text').textContent = COPY.badge;
-      document.getElementById('desc-text').textContent = COPY.desc;
-      document.getElementById('copy-btn').textContent = COPY.btn;
-      document.getElementById('hint-text').textContent = COPY.hint;
+      document.getElementById('title-text').textContent = COPY.heading;
+      document.getElementById('sample-label-text').textContent = COPY.sampleLabel;
+      document.getElementById('step1-text').textContent = COPY.step1;
+
+      var step2El = document.getElementById('step2-text');
+      step2El.textContent = '';
+      step2El.appendChild(document.createTextNode(COPY.step2Before));
+      var pill = document.createElement('span');
+      pill.className = 'inline-pill';
+      pill.textContent = COPY.step2Pill;
+      step2El.appendChild(pill);
+      if (COPY.step2After) {
+        step2El.appendChild(document.createTextNode(COPY.step2After));
+      }
+
+      var copyBtn = document.getElementById('copy-btn');
+      var btnIcon = document.getElementById('btn-icon');
+      var btnLabel = document.getElementById('btn-label');
+      btnLabel.textContent = COPY.btn;
+
+      var hintEl = document.getElementById('hint-text');
+      hintEl.textContent = '';
+      hintEl.appendChild(document.createTextNode(COPY.hintBefore));
+      var kbd = document.createElement('span');
+      kbd.className = 'kbd-chip';
+      kbd.textContent = COPY.hintChip;
+      hintEl.appendChild(kbd);
+      if (COPY.hintAfter) {
+        hintEl.appendChild(document.createTextNode(COPY.hintAfter));
+      }
+
       document.getElementById('manual-label').textContent = COPY.manualLabel;
+      document.getElementById('manual-link').textContent = COPY.manualLink;
       iosUi.style.display = 'block';
 
       function legacyCopy(text) {
@@ -231,7 +659,14 @@
         }
       }
 
+      function markCopied() {
+        copyBtn.classList.add('is-copied');
+        btnIcon.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+        btnLabel.textContent = COPY.btnCopied;
+      }
+
       function onCopySuccess() {
+        markCopied();
         trackCopy('ok');
         window.location.href = DEEP_LINK;
       }
@@ -241,7 +676,7 @@
         document.getElementById('manual-box').style.display = 'block';
       }
 
-      document.getElementById('copy-btn').addEventListener('click', function() {
+      copyBtn.addEventListener('click', function() {
         if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
           navigator.clipboard.writeText(SAMPLE).then(onCopySuccess, function() {
             if (legacyCopy(SAMPLE)) {
