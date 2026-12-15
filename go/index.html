@@ -55,9 +55,16 @@
       };
       var ppid = cppMap[ct] || '';
       var targetUrl = baseUrl + '&ct=' + encodeURIComponent(ct) + (ppid ? '&ppid=' + encodeURIComponent(ppid) : '');
-      var fallbackEl = document.getElementById('fallback-link');
-      if (fallbackEl) {
-        fallbackEl.href = targetUrl;
+      function updateFallback() {
+        var fallbackEl = document.getElementById('fallback-link');
+        if (fallbackEl) {
+          fallbackEl.href = targetUrl;
+        }
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', updateFallback);
+      } else {
+        updateFallback();
       }
       var redirected = false;
 
