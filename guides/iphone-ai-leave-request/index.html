@@ -107,12 +107,20 @@
       }
     }
     function copyTemplate(button, label) {
-      var text = button.parentElement.querySelector('.text').textContent.trim();
+      var card = button.parentElement;
+      var text = card.querySelector('.text').textContent.trim();
       navigator.clipboard.writeText(text).then(function() {
         var original = button.textContent;
         button.textContent = '✓ 已複製';
         if (window.location.hostname === 'keylyapp.com' || window.location.hostname === 'www.keylyapp.com') {
           gtag('event', 'copy_template', { event_category: 'engagement', event_label: label });
+        }
+        if (!card.querySelector('.copy-nudge')) {
+          var nudge = document.createElement('p');
+          nudge.className = 'copy-nudge';
+          nudge.style.cssText = 'margin-top:0.65rem;font-size:0.85rem;color:#3E4F6E;';
+          nudge.innerHTML = '下次臨時要請假，用 Keyly 在 LINE 裡打口語直接一鍵改得體 → <a href="/go/?p=web_writing" target="_blank" rel="noopener nofollow" style="color:#2794C9;font-weight:700;text-decoration:underline;" onclick="trackDownload(\'guide_leave_copy_nudge\')">免費下載 iPhone 版</a>';
+          card.appendChild(nudge);
         }
         setTimeout(function() { button.textContent = original; }, 1800);
       });
@@ -892,13 +900,16 @@
       <div class="mid-cta">
         <p>複製後還要自己改成你的情況？在 Keyly 鍵盤裡打下口語草稿，AI 就能直接改成得體的請假訊息。</p>
         <div class="cta-action">
-          <a class="cta-btn" href="https://apps.apple.com/app/apple-store/id6759639348?pt=686508&ct=website_landing&mt=8" target="_blank" rel="noopener" onclick="trackDownload('guide_leave_request_examples')">免費下載 Keyly</a>
+          <a class="cta-btn" href="/go/?p=web_writing" target="_blank" rel="noopener nofollow" onclick="trackDownload('guide_leave_request_examples')">免費下載 Keyly</a>
           <div class="cta-sub-proof">
             <span class="stars">★★★★★ 5.0</span>
             <span>App Store 滿分好評</span>
           </div>
         </div>
       </div>
+
+      <div data-rewrite-film><script type="application/json">{"label": "示範：在 LINE 用 Keyly 打「明天我要請假 有事」，點 AI 鍵選「請假訊息」，得體請假訊息直接填回輸入框後送出", "scenes": [{"chat": "陳主管", "label": "情境二：把草稿改成請假訊息", "input": "明天我要請假 有事", "output": "主管您好，不好意思，明天因有要事處理，需要請假一天。我會先將手邊的急件處理完畢，若有其他事項，也方便隨時透過訊息與我聯繫。感謝您的體諒！", "template": "請假訊息", "picker": ["請假訊息", "整理成條列", "校對錯字", "長輩圖祝福語"], "history": [{"from": "them", "text": "這週的週報記得週五前交"}, {"from": "me", "text": "好的，收到"}, {"from": "them", "text": "下週客戶來訪的資料也麻煩先準備"}, {"from": "me", "text": "沒問題，我週四前整理好"}, {"from": "them", "text": "簡報初稿我看過了，寫得不錯"}, {"from": "them", "text": "辛苦了 👍"}]}]}</script></div>
+      <p class="rwf-note">示意動畫，實際介面以 App 為準。</p>
 
       <h3>2. 事假：提前幾天請一整天</h3>
       <div class="variant-list">
@@ -936,7 +947,7 @@
       <div class="feature-cta">
         <p>不想每次都自己斟酌語氣？Keyly 的 AI 改寫一鍵把口語訊息變成得體請假訊息。</p>
         <div class="cta-action">
-          <a class="cta-btn" href="https://apps.apple.com/app/apple-store/id6759639348?pt=686508&ct=website_landing&mt=8" target="_blank" rel="noopener" onclick="trackDownload('guide_leave_request_hero')">免費下載 Keyly</a>
+          <a class="cta-btn" href="https://apps.apple.com/app/apple-store/id6759639348?pt=686508&ct=web_writing&mt=8" target="_blank" rel="noopener" onclick="trackDownload('guide_leave_request_hero')">免費下載 Keyly</a>
           <div class="cta-sub-proof">
             <span class="stars">★★★★★ 5.0</span>
             <span>App Store 滿分好評</span>
@@ -969,15 +980,12 @@
       </div>
 
       <h2>實際改寫前後對照</h2>
-      <p>以下是 Keyly「請假訊息」範本的真實改寫結果（來自產品內建的示範資料，非本文另外生成）：</p>
-
-      <div data-rewrite-film><script type="application/json">{"label": "示範：在 LINE 用 Keyly 打「明天我要請假 有事」，點 AI 鍵選「請假訊息」，得體請假訊息直接填回輸入框後送出", "scenes": [{"chat": "陳主管", "label": "情境二：把草稿改成請假訊息", "input": "明天我要請假 有事", "output": "主管您好，不好意思，明天因有要事處理，需要請假一天。我會先將手邊的急件處理完畢，若有其他事項，也方便隨時透過訊息與我聯繫。感謝您的體諒！", "template": "請假訊息", "picker": ["請假訊息", "整理成條列", "校對錯字", "長輩圖祝福語"], "history": [{"from": "them", "text": "這週的週報記得週五前交"}, {"from": "me", "text": "好的，收到"}, {"from": "them", "text": "下週客戶來訪的資料也麻煩先準備"}, {"from": "me", "text": "沒問題，我週四前整理好"}, {"from": "them", "text": "簡報初稿我看過了，寫得不錯"}, {"from": "them", "text": "辛苦了 👍"}]}]}</script></div>
-      <p class="rwf-note">示意動畫，實際介面以 App 為準。</p>
+      <p>以下是 Keyly「請假訊息」範本的真實改寫結果（上方可觀看互動示範）：</p>
 
       <div class="mid-cta">
         <p>想直接體驗這個改寫效果？</p>
         <div class="cta-action">
-          <a class="cta-btn"  href="https://apps.apple.com/app/apple-store/id6759639348?pt=686508&ct=website_landing&mt=8" target="_blank" rel="noopener" onclick="trackDownload('guide_leave_request_mid')">免費下載 Keyly</a>
+          <a class="cta-btn"  href="https://apps.apple.com/app/apple-store/id6759639348?pt=686508&ct=web_writing&mt=8" target="_blank" rel="noopener" onclick="trackDownload('guide_leave_request_mid')">免費下載 Keyly</a>
           <div class="cta-sub-proof">
             <span class="stars">★★★★★ 5.0</span>
             <span>App Store 滿分好評</span>
@@ -1013,7 +1021,7 @@
       <h2>下次臨時請假，讓 AI 先幫你打草稿</h2>
       <p>Keyly 是可以在任何 App 輸入框使用的 AI 注音鍵盤，「請假訊息」只是內建範本之一，其他情境（禮貌催進度、長輩圖祝福語等）也都有對應範本，亦可<a class="inline" href="/guides/iphone-ai-polite-refusal/" onclick="trackLink('guide_refusal_inline','/guides/iphone-ai-polite-refusal/')">自訂婉拒指令</a>；若想了解 Keyly 與其他注音輸入法的差異，請參考<a class="inline" href="/guides/iphone-zhuyin-keyboard/" onclick="trackLink('guide_zhuyin_comparison_inline','/guides/iphone-zhuyin-keyboard/')">2026 iPhone 注音鍵盤比較</a>。免費下載試試看。</p>
       <div class="cta-action">
-          <a class="cta-btn" href="https://apps.apple.com/app/apple-store/id6759639348?pt=686508&ct=website_landing&mt=8" target="_blank" rel="noopener" onclick="trackDownload('guide_leave_request_bottom')">免費下載 Keyly</a>
+          <a class="cta-btn" href="https://apps.apple.com/app/apple-store/id6759639348?pt=686508&ct=web_writing&mt=8" target="_blank" rel="noopener" onclick="trackDownload('guide_leave_request_bottom')">免費下載 Keyly</a>
           <div class="cta-sub-proof">
             <span class="stars">★★★★★ 5.0</span>
             <span>App Store 滿分好評</span>

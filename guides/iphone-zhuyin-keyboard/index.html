@@ -786,6 +786,90 @@
       .cta-box .cta-btn { transition: none; }
       .cta-box .cta-btn:hover { transform: none; }
     }
+
+    .table-cta-btn {
+      display: inline-block;
+      background: linear-gradient(135deg, #2794C9 0%, #7C4DFF 100%);
+      color: #ffffff !important;
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none !important;
+      white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(39, 148, 201, 0.25);
+    }
+
+    .ios-sticky-bar {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 90;
+      background: rgba(13, 20, 46, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid rgba(56, 199, 186, 0.3);
+      padding: 0.65rem 1rem calc(0.65rem + env(safe-area-inset-bottom, 0px));
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      color: #E6EBF2;
+    }
+
+    .ios-sticky-bar.is-visible { display: flex; }
+
+    .ios-sticky-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .ios-sticky-text strong {
+      font-size: 0.9rem;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ios-sticky-text span {
+      font-size: 0.76rem;
+      color: #BFCDE0;
+    }
+
+    .ios-sticky-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-shrink: 0;
+    }
+
+    .ios-sticky-btn {
+      background: linear-gradient(135deg, #38C7BA 0%, #479ED1 100%);
+      color: #0D142E !important;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.5rem 0.9rem;
+      border-radius: 999px;
+      text-decoration: none !important;
+      white-space: nowrap;
+    }
+
+    .ios-sticky-close {
+      background: transparent;
+      border: 0;
+      color: #8F9CAE;
+      font-size: 1.15rem;
+      line-height: 1;
+      padding: 0.35rem;
+      cursor: pointer;
+    }
+
+    @media (min-width: 769px) {
+      .ios-sticky-bar { display: none !important; }
+    }
     .footer {
       background: var(--bg-page);
       border-top: 1px solid rgba(191, 205, 224, 0.4);
@@ -900,15 +984,18 @@
       </div>
 
       <div class="feature-cta">
-        <p>想在注音打完後直接做 AI 潤飾、翻譯與自訂指令？Keyly 把這些整合在同一個鍵盤裡。</p>
+        <p>想在注音打完後直接做 AI 潤飾、翻譯與自訂指令？Keyly 免費下載、離線注音永久免費，登入再送 10 次雲端 AI 額度。</p>
         <div class="cta-action">
-          <a class="cta-btn" href="https://apps.apple.com/app/apple-store/id6759639348?pt=686508&ct=website_landing&mt=8" target="_blank" rel="noopener" onclick="trackDownload('guide_zhuyin_comparison_hero')">試用支援 AI 潤飾的注音鍵盤</a>
+          <a class="cta-btn" href="/go/?p=web_zhuyin" target="_blank" rel="noopener nofollow" onclick="trackDownload('guide_zhuyin_comparison_hero')">免費下載試用 Keyly</a>
           <div class="cta-sub-proof">
             <span class="stars">★★★★★ 5.0</span>
             <span>App Store 滿分好評</span>
           </div>
         </div>
       </div>
+
+      <div data-rewrite-film><script type="application/json">{"label": "實際示範：在 LINE 用 Keyly 注音打完口語草稿，點 AI 鍵一鍵潤飾／翻譯後直接送出", "scenes": [{"chat": "陳主管", "label": "情境一：把口語草稿改成得體請假訊息", "input": "明天我要請假 有事", "output": "主管您好，不好意思，明天因有要事處理，需要請假一天。我會先將手邊的急件處理完畢，若有其他事項，也方便隨時透過訊息與我聯繫。感謝您的體諒！", "template": "請假訊息", "picker": ["請假訊息", "整理成條列", "校對錯字", "長輩圖祝福語"], "history": [{"from": "them", "text": "這週的週報記得週五前交"}, {"from": "me", "text": "好的，收到"}]}]}</script></div>
+      <p class="rwf-note">示意動畫，實際介面以 App 為準。</p>
 
       <p>如果你其實還沒打算換鍵盤，只是遇到候選字怪怪的，先看<a href="/guides/iphone-zhuyin-selection-fixes/">iPhone 注音選字不準的 7 個檢查方法</a>——有些狀況可以在系統設定內處理，不需要換掉鍵盤。</p>
       <p>以下每一項都可以往下對照官方來源。這是 2026 年 8 月 11 日的查核結果，App 功能與價格會隨版本更新變動，做決定前建議再開一次官方頁面確認。</p>
@@ -963,7 +1050,7 @@
               <td>自訂 AI 指令、自訂打字音效</td>
               <td>App 免費；Keyly Pro 為自動續訂訂閱</td>
               <td>想在打字流程裡直接完成潤飾與翻譯的人</td>
-              <td><a href="https://apps.apple.com/tw/app/id6759639348" target="_blank" rel="noopener" onclick="trackLink('source_app_store_keyly','apps.apple.com')">App Store</a></td>
+              <td><a class="table-cta-btn" href="/go/?p=web_zhuyin" target="_blank" rel="noopener nofollow" onclick="trackDownload('guide_zhuyin_table')">免費下載 Keyly</a></td>
             </tr>
             <tr>
               <th scope="row">Gboard</th>
@@ -974,7 +1061,7 @@
               <td>官方頁面未說明自訂詞庫；內建 Google 搜尋、GIF、貼圖、滑行輸入。語音輸入會傳送 Google 轉成文字</td>
               <td>免費</td>
               <td>重視搜尋、GIF、貼圖與滑行輸入的人</td>
-              <td><a href="https://apps.apple.com/tw/app/id1091700242" target="_blank" rel="noopener noreferrer" onclick="trackLink('source_app_store_gboard','apps.apple.com')">App Store</a></td>
+              <td>App Store（見文末來源）</td>
             </tr>
             <tr>
               <th scope="row">胖打注音</th>
@@ -985,7 +1072,7 @@
               <td>主題編輯器、自訂詞彙＋自動學習、iCloud 同步（走使用者自己的 iCloud）</td>
               <td>App 免費；Supporter 訂閱每月 NT$30 或每年 NT$290，解鎖外觀進階功能</td>
               <td>要求資料完全不出裝置、或需要台語輸入的人</td>
-              <td><a href="https://apps.apple.com/tw/app/id6761426494" target="_blank" rel="noopener noreferrer" onclick="trackLink('source_app_store_panda','apps.apple.com')">App Store</a></td>
+              <td>App Store（見文末來源）</td>
             </tr>
             <tr>
               <th scope="row">超注音</th>
@@ -996,7 +1083,7 @@
               <td>自建詞彙、常用短語、鍵盤顏色與大小調整、iCloud 備份詞庫；語音輸入支援 Apple 語音辨識與 OpenAI Whisper，另有智慧鄰近修正與智慧聯想</td>
               <td>付費下載 NT$150</td>
               <td>習慣用縮寫快速輸入、想要語音輸入選擇的人</td>
-              <td><a href="https://apps.apple.com/tw/app/id983145797" target="_blank" rel="noopener noreferrer" onclick="trackLink('source_app_store_superzhuyin','apps.apple.com')">App Store</a></td>
+              <td>App Store（見文末來源）</td>
             </tr>
             <tr>
               <th scope="row">UrKeyboard</th>
@@ -1007,7 +1094,7 @@
               <td>主題商店、40 種以上外觀屬性（Pro）、自訂詞庫與快捷碼、剪貼簿面板</td>
               <td>付費下載 NT$120；另有 Pro 訂閱解鎖主題編輯器與雲端同步</td>
               <td>需要多種輸入法並存、或重視外觀自訂的人</td>
-              <td><a href="https://apps.apple.com/tw/app/id898188878" target="_blank" rel="noopener noreferrer" onclick="trackLink('source_app_store_urkeyboard','apps.apple.com')">App Store</a></td>
+              <td>App Store（見文末來源）</td>
             </tr>
           </tbody>
         </table>
@@ -1017,7 +1104,7 @@
       <div class="mid-cta">
         <p>想找一套既能離線打注音、又能在需要時一鍵改寫語氣的 iPhone 鍵盤？</p>
         <div class="cta-action">
-          <a class="cta-btn"  href="https://apps.apple.com/app/apple-store/id6759639348?pt=686508&ct=website_landing&mt=8" target="_blank" rel="noopener" onclick="trackDownload('guide_zhuyin_comparison_mid')">試用支援 AI 潤飾的注音鍵盤</a>
+          <a class="cta-btn" href="/go/?p=web_zhuyin" target="_blank" rel="noopener nofollow" onclick="trackDownload('guide_zhuyin_comparison_mid')">試用支援 AI 潤飾的注音鍵盤</a>
           <div class="cta-sub-proof">
             <span class="stars">★★★★★ 5.0</span>
             <span>App Store 滿分好評</span>
@@ -1044,7 +1131,7 @@
           <li>想用 AI 輔助，但沒網路時仍要能順暢打注音的人。</li>
         </ul>
         <p><strong>要知道的限制：</strong>需 iOS 18.0 以上。雲端 AI 功能需要連網，並需開啟「允許完全取用」才能連線；在支援 Apple 裝置端 AI 框架的機型上另有基礎的離線修正功能（此項來源為本站 FAQ，非 App Store 描述）。Keyly Pro 為自動續訂訂閱。</p>
-        <p>來源：<a href="https://apps.apple.com/tw/app/id6759639348" target="_blank" rel="noopener" onclick="trackLink('source_app_store_keyly','apps.apple.com')">Keyly 台灣 App Store</a>、<a href="/subscriptions/">自動續訂說明</a>　·　<a href="https://apps.apple.com/app/apple-store/id6759639348?pt=686508&ct=website_landing&mt=8" target="_blank" rel="noopener" onclick="trackDownload('guide_zhuyin_comparison_top')">免費下載 Keyly</a></p>
+        <p>來源：<a href="/go/?p=web_zhuyin" target="_blank" rel="noopener nofollow" onclick="trackDownload('guide_zhuyin_comparison_top')">免費下載 Keyly（台灣 App Store）</a>、<a href="/subscriptions/">自動續訂說明</a></p>
       </div>
 
       <div class="option-card">
@@ -1052,7 +1139,7 @@
         <p>Google 的鍵盤，主打把 Google 搜尋直接放進輸入列，另有 GIF 搜尋、表情符號搜尋、貼圖與滑行輸入。官方語言清單包含「繁體中文 (台灣)」。</p>
         <p><strong>適合：</strong>常在聊天中查資料、傳 GIF 或貼圖的人。</p>
         <p><strong>要知道的限制：</strong>台灣 App Store 顯示的最後更新日期為 2022 年 5 月 2 日（查核日 2026-10-14），下載前建議自行確認維護狀態。官方隱私說明載明：搜尋內容與語音輸入會傳送給 Google，其餘輸入內容不會。</p>
-        <p>來源：<a href="https://apps.apple.com/tw/app/id1091700242" target="_blank" rel="noopener noreferrer" onclick="trackLink('source_app_store_gboard','apps.apple.com')">Gboard 台灣 App Store</a></p>
+        <p>來源：Google 台灣 App Store 官方頁面（查核日 2026-08-11，連結見文末參考來源）。</p>
       </div>
 
       <div class="option-card">
@@ -1060,7 +1147,7 @@
         <p>把 37 個注音符號收進少量大鍵，點中央或往四個方向滑選同組，靈感來自日文 flick 鍵盤。2.0 版加入台語方音鍵盤，支援完整 7 聲調、入聲與鼻化韻。使用開源 Homa 組字引擎。</p>
         <p><strong>適合：</strong>手指常按錯隔壁鍵的人；要求資料完全不離開裝置的人；需要台語輸入的人。</p>
         <p><strong>要知道的限制：</strong>需 iOS 18 以上。官方描述明確表示沒有雲端 AI 預測，需要這類功能者應選其他鍵盤。外觀進階功能需 Supporter 訂閱（每月 NT$30 或每年 NT$290）。</p>
-        <p>來源：<a href="https://apps.apple.com/tw/app/id6761426494" target="_blank" rel="noopener noreferrer" onclick="trackLink('source_app_store_panda','apps.apple.com')">胖打注音台灣 App Store</a></p>
+        <p>來源：胖打注音台灣 App Store 官方頁面（查核日 2026-08-11，連結見文末參考來源）。</p>
       </div>
 
       <div class="option-card">
@@ -1068,7 +1155,7 @@
         <p>核心是「注音縮寫」輸入：輸入開頭注音符號再加上其他任意符號，聲調可作為過濾與分隔。另有智慧鄰近修正、智慧聯想、自建詞彙、常用短語，以及包含全台縣市鄉鎮村里與街道名的詞庫。</p>
         <p><strong>適合：</strong>已經習慣縮寫輸入、或想要語音輸入引擎可選的人。</p>
         <p><strong>要知道的限制：</strong>為付費下載 NT$150（非免費試用制）。語音功能之一使用 OpenAI Whisper，官方頁面未整體說明離線能力。需 iOS 15.6 以上。</p>
-        <p>來源：<a href="https://apps.apple.com/tw/app/id983145797" target="_blank" rel="noopener noreferrer" onclick="trackLink('source_app_store_superzhuyin','apps.apple.com')">超注音台灣 App Store</a></p>
+        <p>來源：超注音台灣 App Store 官方頁面（查核日 2026-08-11，連結見文末參考來源）。</p>
       </div>
 
       <div class="option-card">
@@ -1076,7 +1163,7 @@
         <p>一個 App 內含蝦米、注音、倉頡、大易、行列、拼音等多種輸入法，注音與拼音支援連續輸入模式。另有社群主題商店、5 種鍵盤佈局、15 種按鍵音效與剪貼簿面板。</p>
         <p><strong>適合：</strong>同時使用多種中文輸入法、或很在意鍵盤外觀自訂的人。</p>
         <p><strong>要知道的限制：</strong>為付費下載 NT$120，雲端同步與主題編輯器另需 Pro 訂閱。官方載明「允許完整取用」是為了雲端同步、主題商店與剪貼簿等網路功能。官方頁面未說明 AI 或語音功能。需 iOS 16 以上。</p>
-        <p>來源：<a href="https://apps.apple.com/tw/app/id898188878" target="_blank" rel="noopener noreferrer" onclick="trackLink('source_app_store_urkeyboard','apps.apple.com')">UrKeyboard 台灣 App Store</a></p>
+        <p>來源：UrKeyboard 台灣 App Store 官方頁面（查核日 2026-08-11，連結見文末參考來源）。</p>
       </div>
 
       <h2>第三方鍵盤與「允許完全取用」安全嗎？</h2>
@@ -1123,13 +1210,25 @@
           <p>一般注音鍵盤處理的是「把注音變成正確的字」——選字、斷詞、詞庫、自動學習。AI 鍵盤是在那之上多一層：字打完之後，再對整段文字做潤飾、改寫、語氣調整或翻譯。兩者解決的不是同一個問題，所以「選字準不準」和「有沒有 AI」要分開評估。需要注意的是，這類 AI 功能多半需要連網，也就需要開啟「允許完全取用」。</p>
         </div>
       </details>
+
+      <details class="faq">
+        <summary>各款輸入法官方 App Store 參考來源（查核日 2026-08-11）</summary>
+        <div class="faq-body">
+          <ul>
+            <li><a href="https://apps.apple.com/tw/app/id1091700242" target="_blank" rel="noopener noreferrer" onclick="trackLink('source_app_store_gboard','apps.apple.com')">Gboard 台灣 App Store</a></li>
+            <li><a href="https://apps.apple.com/tw/app/id6761426494" target="_blank" rel="noopener noreferrer" onclick="trackLink('source_app_store_panda','apps.apple.com')">胖打注音台灣 App Store</a></li>
+            <li><a href="https://apps.apple.com/tw/app/id983145797" target="_blank" rel="noopener noreferrer" onclick="trackLink('source_app_store_superzhuyin','apps.apple.com')">超注音台灣 App Store</a></li>
+            <li><a href="https://apps.apple.com/tw/app/id898188878" target="_blank" rel="noopener noreferrer" onclick="trackLink('source_app_store_urkeyboard','apps.apple.com')">UrKeyboard 台灣 App Store</a></li>
+          </ul>
+        </div>
+      </details>
     </div>
 
     <div class="cta-box">
       <h2>iPhone 注音鍵盤怎麼選？給你的最後決策建議</h2>
       <p>如果你要的只是把注音敲成正確的字，上面五款都能做到，照第一道分水嶺挑就好。但如果你要的是「注音打完直接做 AI 潤飾與翻譯」這條路線，在本次比較的六款中，Keyly 是唯一官方描述具備這項能力的選項。App 可免費下載，核心注音引擎不需要開啟「允許完全取用」也能完整使用，親自打打看手感最準。</p>
       <div class="cta-action">
-          <a class="cta-btn" href="https://apps.apple.com/app/apple-store/id6759639348?pt=686508&ct=website_landing&mt=8" target="_blank" rel="noopener" onclick="trackDownload('guide_zhuyin_comparison_bottom')">試用支援 AI 潤飾的注音鍵盤</a>
+          <a class="cta-btn" href="/go/?p=web_zhuyin" target="_blank" rel="noopener nofollow" onclick="trackDownload('guide_zhuyin_comparison_bottom')">試用支援 AI 潤飾的注音鍵盤</a>
           <div class="cta-sub-proof">
             <span class="stars">★★★★★ 5.0</span>
             <span>App Store 滿分好評</span>
@@ -1169,5 +1268,31 @@
     </div>
   </footer>
 
+  <div class="ios-sticky-bar" id="iosStickyBar" role="region" aria-label="下載 Keyly">
+    <div class="ios-sticky-text">
+      <strong>Keyly AI 注音鍵盤</strong>
+      <span>注音永久免費・登入送 10 次 AI</span>
+    </div>
+    <div class="ios-sticky-actions">
+      <a class="ios-sticky-btn" href="/go/?p=web_zhuyin" target="_blank" rel="noopener nofollow" onclick="trackDownload('guide_zhuyin_sticky_bar')">免費下載</a>
+      <button class="ios-sticky-close" type="button" aria-label="關閉下載列" onclick="dismissStickyBar()">×</button>
+    </div>
+  </div>
+  <script>
+    (function() {
+      var bar = document.getElementById('iosStickyBar');
+      if (!bar) return;
+      try { if (sessionStorage.getItem('keyly_hide_sticky') === '1') return; } catch (e) {}
+      var isIOS = /iP(hone|ad|od)/.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      if (isIOS || window.innerWidth <= 768) {
+        bar.classList.add('is-visible');
+      }
+      window.dismissStickyBar = function() {
+        bar.classList.remove('is-visible');
+        try { sessionStorage.setItem('keyly_hide_sticky', '1'); } catch (e) {}
+      };
+    })();
+  </script>
+  <script type="module" src="/src/rewrite-film.tsx"></script>
 </body>
 </html>

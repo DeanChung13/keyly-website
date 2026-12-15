@@ -107,12 +107,20 @@
       }
     }
     function copyTemplate(button, label) {
-      var text = button.parentElement.querySelector('.text').textContent.trim();
+      var card = button.parentElement;
+      var text = card.querySelector('.text').textContent.trim();
       navigator.clipboard.writeText(text).then(function() {
         var original = button.textContent;
         button.textContent = '✓ 已複製';
         if (window.location.hostname === 'keylyapp.com' || window.location.hostname === 'www.keylyapp.com') {
           gtag('event', 'copy_template', { event_category: 'engagement', event_label: label });
+        }
+        if (!card.querySelector('.copy-nudge')) {
+          var nudge = document.createElement('p');
+          nudge.className = 'copy-nudge';
+          nudge.style.cssText = 'margin-top:0.65rem;font-size:0.85rem;color:#3E4F6E;';
+          nudge.innerHTML = '想依你的時間與條件自動改寫成正式回覆？用 Keyly 鍵盤打口語一鍵改得體 → <a href="/go/?p=web_writing" target="_blank" rel="noopener nofollow" style="color:#2794C9;font-weight:700;text-decoration:underline;" onclick="trackDownload(\'guide_interview_copy_nudge\')">免費下載 iPhone 版</a>';
+          card.appendChild(nudge);
         }
         setTimeout(function() { button.textContent = original; }, 1800);
       });
@@ -888,7 +896,7 @@
       <div class="feature-cta">
         <p>想用自己的話回覆，又怕語氣不夠得體？</p>
         <div class="cta-action">
-          <a class="cta-btn" href="/go/?p=guide_interview" target="_blank" rel="noopener nofollow" onclick="trackDownload('guide_interview_hero')">免費下載 Keyly</a>
+          <a class="cta-btn" href="/go/?p=web_writing" target="_blank" rel="noopener nofollow" onclick="trackDownload('guide_interview_hero')">免費下載 Keyly</a>
           <div class="cta-sub-proof">
             <span class="stars">★★★★★ 5.0</span>
             <span>App Store 滿分好評</span>
@@ -944,7 +952,7 @@
       <div class="mid-cta">
         <p>範例和你的情況差一點？在 Keyly 鍵盤打下口語草稿，AI 直接改成得體的回覆。</p>
         <div class="cta-action">
-          <a class="cta-btn" href="/go/?p=guide_interview" target="_blank" rel="noopener nofollow" onclick="trackDownload('guide_interview_mid')">免費下載 Keyly</a>
+          <a class="cta-btn" href="/go/?p=web_writing" target="_blank" rel="noopener nofollow" onclick="trackDownload('guide_interview_mid')">免費下載 Keyly</a>
           <div class="cta-sub-proof">
             <span class="stars">★★★★★ 5.0</span>
             <span>App Store 滿分好評</span>
@@ -1008,7 +1016,7 @@
       <details class="faq">
         <summary>使用 AI 改寫要付費嗎？</summary>
         <div class="faq-body">
-          <p>登入後可以領取 20 次 AI 使用額度免費試用，建立自訂 AI 指令免費，Keyly Pro 不限次數。一般注音打字不需要 AI 額度。</p>
+          <p>登入後可以領取 10 次 AI 使用額度免費試用，建立自訂 AI 指令免費，Keyly Pro 不限次數。一般注音打字不需要 AI 額度。</p>
         </div>
       </details>
       <details class="faq">
@@ -1022,7 +1030,7 @@
       <h2>把口語草稿改成得體的回覆</h2>
       <p>Keyly 是可以在任何 App 輸入框使用的 AI 注音鍵盤。用注音打下你想說的話，一鍵改成有禮貌、條理清楚的訊息。</p>
       <div class="cta-action">
-          <a class="cta-btn" href="/go/?p=guide_interview" target="_blank" rel="noopener nofollow" onclick="trackDownload('guide_interview_bottom')">免費下載 Keyly</a>
+          <a class="cta-btn" href="/go/?p=web_writing" target="_blank" rel="noopener nofollow" onclick="trackDownload('guide_interview_bottom')">免費下載 Keyly</a>
           <div class="cta-sub-proof">
             <span class="stars">★★★★★ 5.0</span>
             <span>App Store 滿分好評</span>
