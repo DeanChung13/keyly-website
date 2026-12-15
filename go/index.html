@@ -42,7 +42,23 @@
 
       var code = extractCode();
       var ct = (code !== 'invalid') ? code : 'threads';
-      var targetUrl = baseUrl + '&ct=' + encodeURIComponent(ct);
+      var TRANSLATE_CPP_ID = '6cfdeb01-2e1d-425a-9fd0-6a52fd766d97';
+      var cppMap = {
+        web_translation: TRANSLATE_CPP_ID,
+        web_line_th: TRANSLATE_CPP_ID,
+        web_line_vi: TRANSLATE_CPP_ID,
+        web_line_en: TRANSLATE_CPP_ID,
+        web_line_id: TRANSLATE_CPP_ID,
+        reels_th: TRANSLATE_CPP_ID,
+        reels_vi: TRANSLATE_CPP_ID,
+        reels_en: TRANSLATE_CPP_ID
+      };
+      var ppid = cppMap[ct] || '';
+      var targetUrl = baseUrl + '&ct=' + encodeURIComponent(ct) + (ppid ? '&ppid=' + encodeURIComponent(ppid) : '');
+      var fallbackEl = document.getElementById('fallback-link');
+      if (fallbackEl) {
+        fallbackEl.href = targetUrl;
+      }
       var redirected = false;
 
       function doRedirect() {
@@ -109,7 +125,7 @@
     <div class="spinner"></div>
     <p>正在前往 App Store...</p>
     <p style="font-size: 14px; color: #8F9CAE; margin-top: 8px;">
-      若未自動跳轉，請<a href="https://apps.apple.com/app/apple-store/id6759639348?pt=686508&amp;ct=threads&amp;mt=8">點擊此處</a>
+      若未自動跳轉，請<a id="fallback-link" href="https://apps.apple.com/app/apple-store/id6759639348?pt=686508&amp;ct=threads&amp;mt=8">點擊此處</a>
     </p>
   </div>
 </body>
