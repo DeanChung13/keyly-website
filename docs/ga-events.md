@@ -128,6 +128,20 @@
 
 ---
 
+## App Store Campaign Token（`ct`）分組
+
+2026-12-10 起，指南頁的 `ct` 改成按意圖群集共用，讓每組的歸因下載有機會超過 Apple 的 5 次門檻，並能在 App Store Connect → 行銷活動看到該組的付費人數與收益。單頁的點擊仍以 GA4 `download_click` 的 `event_label` 區分。
+
+| `ct` | 頁面 | 連結方式 |
+|---|---|---|
+| `web_translation` | `line-translation`、`line-indonesian-translation`、`line-thai-translation`、`line-vietnamese-translation`、`iphone-translation-keyboard-comparison`、`how-to-use-keyly-clipboard-translation`、`/translation/` | 前 5 頁經 `/go/?p=web_translation`，後 2 頁直連 App Store |
+| `web_writing` | `english-work-reply`、`interview-reply`、`iphone-ai-polite-refusal`、`iphone-ai-leave-request`、`iphone-ai-elderly-reply` | 前 3 頁經 `/go/?p=web_writing`，後 2 頁直連 App Store |
+| `website_landing` | 首頁與其他指南頁 | 直連 App Store |
+
+舊代碼（`guide_line_*`、`guide_tr_compare`、`guide_en_reply`、`guide_interview`、`guide_refusal`、`translation_landing`、`guide_clipboard_translation`）自 2026-12-10 起不再產生新資料。經 `/go/` 的連結，`go_click` 的 `event_label` 也改成群集代碼。
+
+---
+
 ## GA 後台查看方式
 
 - **即時事件**：Reports → Realtime → Events
