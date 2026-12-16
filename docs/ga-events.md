@@ -132,13 +132,18 @@
 
 2026-12-10 起，指南頁的 `ct` 改成按意圖群集共用，讓每組的歸因下載有機會超過 Apple 的 5 次門檻，並能在 App Store Connect → 行銷活動看到該組的付費人數與收益。單頁的點擊仍以 GA4 `download_click` 的 `event_label` 區分。
 
-| `ct` | 頁面 | 連結方式 |
+| `ct` | 頁面／來源 | 連結方式與 CPP |
 |---|---|---|
-| `web_translation` | `line-translation`、`line-indonesian-translation`、`line-thai-translation`、`line-vietnamese-translation`、`iphone-translation-keyboard-comparison`、`how-to-use-keyly-clipboard-translation`、`/translation/` | 前 5 頁經 `/go/?p=web_translation`，後 2 頁直連 App Store |
-| `web_writing` | `english-work-reply`、`interview-reply`、`iphone-ai-polite-refusal`、`iphone-ai-leave-request`、`iphone-ai-elderly-reply` | 前 3 頁經 `/go/?p=web_writing`，後 2 頁直連 App Store |
-| `website_landing` | 首頁與其他指南頁 | 直連 App Store |
+| `web_line_th` / `reels_th` | `line-thai-translation`、泰文短影音 | 經 `/go/`，自動附帶泰文 CPP（`ppid=b92d02ac-e849-4c1e-8ee7-5f671e331941`） |
+| `web_line_vi` / `reels_vi` | `line-vietnamese-translation`、越南文短影音 | 經 `/go/`，自動附帶越南文 CPP（`ppid=943664d0-19a0-494d-bbba-f12be5733c64`） |
+| `web_line_en` / `reels_en` | `line-translation`、英文短影音 | 經 `/go/`，自動附帶英文 CPP（`ppid=f9b1ad1a-d36f-4151-9c48-b25f4a7fc808`） |
+| `web_line_id` | `line-indonesian-translation` | 經 `/go/?p=web_line_id`，附帶通用翻譯 CPP（`ppid=6cfdeb01-2e1d-425a-9fd0-6a52fd766d97`） |
+| `web_translation` | `iphone-translation-keyboard-comparison`、`how-to-use-keyly-clipboard-translation`、`/translation/` | 前 2 頁經 `/go/?p=web_translation`（附帶通用翻譯 CPP `6cfdeb01-...`），`/translation/` 直連 App Store 並帶同組 `ppid` |
+| `web_writing` | `english-work-reply`、`interview-reply`、`iphone-ai-polite-refusal`、`iphone-ai-leave-request`、`iphone-ai-elderly-reply`、`iphone-ai-message-summary`、`iphone-custom-ai-prompt`、`how-to-use-keyly-ai-rewrite`、`apple-intelligence-vs-ai-keyboard` | 全數經 `/go/?p=web_writing` |
+| `web_zhuyin` | `iphone-zhuyin-keyboard`、`iphone-double-pinyin`、`full-access`、`iphone-keyboard-haptics` | 全數經 `/go/?p=web_zhuyin` |
+| `website_landing` | 首頁與英文首頁 | 直連 App Store |
 
-舊代碼（`guide_line_*`、`guide_tr_compare`、`guide_en_reply`、`guide_interview`、`guide_refusal`、`translation_landing`、`guide_clipboard_translation`）自 2026-12-10 起不再產生新資料。經 `/go/` 的連結，`go_click` 的 `event_label` 也改成群集代碼。
+舊代碼（`guide_line_*`、`guide_tr_compare`、`guide_en_reply`、`guide_interview`、`guide_refusal`、`translation_landing`、`guide_clipboard_translation`）自 2026-12-10 起不再產生新資料。2026-12-17 起 `go/index.html` 的 `cppMap` 將泰／越／英代碼切換至 3 組專屬自訂產品頁 `ppid`（`web_translation` 與 `web_line_id` 維持通用翻譯 CPP），並將全站指南頁剩餘的 App Store 直連統一改走 `/go/`。經 `/go/` 的連結，`go_click` 的 `event_label` 同樣記錄群集代碼。
 
 ---
 

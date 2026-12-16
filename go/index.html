@@ -43,17 +43,20 @@
       var code = extractCode();
       var ct = (code !== 'invalid') ? code : 'threads';
       var TRANSLATE_CPP_ID = '6cfdeb01-2e1d-425a-9fd0-6a52fd766d97';
+      var THAI_CPP_ID = 'b92d02ac-e849-4c1e-8ee7-5f671e331941';
+      var VIET_CPP_ID = '943664d0-19a0-494d-bbba-f12be5733c64';
+      var EN_CPP_ID = 'f9b1ad1a-d36f-4151-9c48-b25f4a7fc808';
       var cppMap = {
         web_translation: TRANSLATE_CPP_ID,
-        web_line_th: TRANSLATE_CPP_ID,
-        web_line_vi: TRANSLATE_CPP_ID,
-        web_line_en: TRANSLATE_CPP_ID,
         web_line_id: TRANSLATE_CPP_ID,
-        reels_th: TRANSLATE_CPP_ID,
-        reels_vi: TRANSLATE_CPP_ID,
-        reels_en: TRANSLATE_CPP_ID
+        web_line_th: THAI_CPP_ID,
+        reels_th: THAI_CPP_ID,
+        web_line_vi: VIET_CPP_ID,
+        reels_vi: VIET_CPP_ID,
+        web_line_en: EN_CPP_ID,
+        reels_en: EN_CPP_ID
       };
-      var ppid = cppMap[ct] || '';
+      var ppid = Object.prototype.hasOwnProperty.call(cppMap, ct) ? cppMap[ct] : '';
       var targetUrl = baseUrl + '&ct=' + encodeURIComponent(ct) + (ppid ? '&ppid=' + encodeURIComponent(ppid) : '');
       function updateFallback() {
         var fallbackEl = document.getElementById('fallback-link');
