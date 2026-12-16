@@ -810,6 +810,77 @@
       color: var(--metal-gray);
       text-align: center;
     }
+
+    .ios-sticky-bar {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 90;
+      background: rgba(13, 20, 46, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid rgba(56, 199, 186, 0.3);
+      padding: 0.65rem 1rem calc(0.65rem + env(safe-area-inset-bottom, 0px));
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      color: #E6EBF2;
+    }
+
+    .ios-sticky-bar.is-visible { display: flex; }
+
+    .ios-sticky-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .ios-sticky-text strong {
+      font-size: 0.9rem;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ios-sticky-text span {
+      font-size: 0.76rem;
+      color: #BFCDE0;
+    }
+
+    .ios-sticky-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-shrink: 0;
+    }
+
+    .ios-sticky-btn {
+      background: linear-gradient(135deg, #38C7BA 0%, #479ED1 100%);
+      color: #0D142E !important;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.5rem 0.9rem;
+      border-radius: 999px;
+      text-decoration: none !important;
+      white-space: nowrap;
+    }
+
+    .ios-sticky-close {
+      background: transparent;
+      border: 0;
+      color: #8F9CAE;
+      font-size: 1.15rem;
+      line-height: 1;
+      padding: 0.35rem;
+      cursor: pointer;
+    }
+
+    @media (min-width: 769px) {
+      .ios-sticky-bar { display: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -860,9 +931,9 @@
       </div>
 
       <div class="feature-cta">
-        <p>受夠 iPhone 內建選字常跳掉、打完還要切到別的 App 改寫？Keyly 保留台灣注音習慣，並內建一鍵 AI 潤飾與翻譯。</p>
+        <p>Keyly 是另一種選擇：注音離線打字永久免費，選錯字還能一鍵 AI 校對改回來（AI 功能需連網，登入送 10 次）。</p>
         <div class="cta-action">
-          <a class="cta-btn" href="/go/?p=web_selection" target="_blank" rel="noopener nofollow" onclick="trackDownload('guide_selection_fixes_hero')">免費下載 Keyly AI 注音鍵盤</a>
+          <a class="cta-btn" href="/go/?p=web_zhuyin" target="_blank" rel="noopener nofollow" onclick="trackDownload('guide_selection_fixes_hero')">免費下載 Keyly AI 注音鍵盤</a>
           <div class="cta-sub-proof">
             <span class="stars">★★★★★ 5.0</span>
             <span>App Store 滿分好評</span>
@@ -964,9 +1035,9 @@
       <p>來源：<a href="https://support.apple.com/zh-tw/104995" target="_blank" rel="noopener noreferrer" onclick="trackLink('source_apple_autocorrect','support.apple.com')">Apple 支援：如何使用「自動修正」和預測字詞</a>（該頁標示發佈日期 2026 年 4 月 13 日）、<a href="https://support.apple.com/zh-tw/guide/iphone/-iphd4ea90231/ios" target="_blank" rel="noopener noreferrer" onclick="trackLink('source_apple_predictive_text','support.apple.com')">Apple 使用手冊：在 iPhone 上使用預測字詞</a></p>
 
       <div class="mid-cta">
-        <p>不想再反覆調系統設定？直接換成可離線打注音、又能一鍵 AI 潤飾的 Keyly。</p>
+        <p>設定都調過了，打快還是會冒出同音錯字？用 Keyly 打完一整段，點 AI 鍵選「校對錯字」，錯字一次改回來再送出，不用一個字一個字刪。（AI 功能需連網，登入送 10 次）</p>
         <div class="cta-action">
-          <a class="cta-btn" href="/go/?p=web_selection" target="_blank" rel="noopener nofollow" onclick="trackDownload('guide_selection_fixes_mid')">免費下載 Keyly AI 注音鍵盤</a>
+          <a class="cta-btn" href="/go/?p=web_zhuyin" target="_blank" rel="noopener nofollow" onclick="trackDownload('guide_selection_fixes_mid')">免費下載 Keyly AI 注音鍵盤</a>
           <div class="cta-sub-proof">
             <span class="stars">★★★★★ 5.0</span>
             <span>App Store 滿分好評</span>
@@ -1033,7 +1104,7 @@
 
       <p>另一種情況是你想換的其實不是鍵盤，而是輸入方式本身——如果你考慮過改用漢語拼音的雙拼方案（微軟雙拼、小鶴雙拼），那是完全不同的一條路，iPhone 上的可行做法整理在<a href="/guides/iphone-double-pinyin/" onclick="trackLink('guide_double_pinyin','/guides/iphone-double-pinyin/')">iPhone 雙拼輸入怎麼用</a>。</p>
       <p>本站的產品 Keyly 也是其中之一：定位是在注音輸入之後直接做 AI 潤飾、改寫與翻譯。它需要 iOS 18.0 以上，雲端 AI 功能需要連網並開啟「允許完全取用」。安裝第三方鍵盤前，建議先了解這個權限的實際範圍：<a href="/guides/full-access/" onclick="trackLink('guide_full_access','/guides/full-access/')">「允許完全取用」是什麼？安全嗎？</a></p>
-      <p>來源：<a href="/go/?p=web_selection" target="_blank" rel="noopener nofollow" onclick="trackDownload('guide_selection_fixes_source')">Keyly 台灣 App Store</a></p>
+      <p>來源：<a href="/go/?p=web_zhuyin" target="_blank" rel="noopener nofollow" onclick="trackLink('guide_selection_fixes_source','/go/?p=web_zhuyin')">Keyly 台灣 App Store</a></p>
 
       <h2>哪些情況不該只處理鍵盤設定</h2>
       <p>下列狀況比較不像是輸入法設定的問題，繼續調鍵盤設定通常只是浪費時間：</p>
@@ -1077,10 +1148,10 @@
     </div>
 
     <div class="cta-box">
-      <h2>想換一套更順手、還能直接 AI 潤飾的注音鍵盤？</h2>
-      <p>Keyly 免費下載，核心注音引擎離線就能流暢使用，亦整理了<a class="inline" href="/guides/iphone-zhuyin-keyboard/">各家注音鍵盤的官方資料比較</a>供你對照。</p>
+      <h2>選錯字一鍵校對、注音離線免費的 Keyly</h2>
+      <p>Keyly 注音打字在手機上離線免費使用，打完一整段也能一鍵「校對錯字」一次改回來（AI 功能需連網，登入送 10 次）；亦整理了<a class="inline" href="/guides/iphone-zhuyin-keyboard/">各家注音鍵盤的官方資料比較</a>供你對照。</p>
       <div class="cta-action">
-          <a class="cta-btn" href="/go/?p=web_selection" target="_blank" rel="noopener nofollow" onclick="trackDownload('guide_selection_fixes_bottom')">免費下載 Keyly AI 注音鍵盤</a>
+          <a class="cta-btn" href="/go/?p=web_zhuyin" target="_blank" rel="noopener nofollow" onclick="trackDownload('guide_selection_fixes_bottom')">免費下載 Keyly AI 注音鍵盤</a>
           <div class="cta-sub-proof">
             <span class="stars">★★★★★ 5.0</span>
             <span>App Store 滿分好評</span>
@@ -1119,6 +1190,32 @@
       <p class="footer-copy">© 2026 Keyly 由台灣團隊專為高效溝通而生。</p>
     </div>
   </footer>
+
+  <div class="ios-sticky-bar" id="iosStickyBar" role="region" aria-label="下載 Keyly">
+    <div class="ios-sticky-text">
+      <strong>Keyly AI 注音鍵盤</strong>
+      <span>注音離線免費・選錯字一鍵 AI 校對</span>
+    </div>
+    <div class="ios-sticky-actions">
+      <a class="ios-sticky-btn" href="/go/?p=web_zhuyin" target="_blank" rel="noopener nofollow" onclick="trackDownload('guide_selection_fixes_sticky_bar')">免費下載</a>
+      <button class="ios-sticky-close" type="button" aria-label="關閉下載列" onclick="dismissStickyBar()">×</button>
+    </div>
+  </div>
+  <script>
+    (function() {
+      var bar = document.getElementById('iosStickyBar');
+      if (!bar) return;
+      try { if (sessionStorage.getItem('keyly_hide_sticky') === '1') return; } catch (e) {}
+      var isIOS = /iP(hone|ad|od)/.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      if (isIOS) {
+        bar.classList.add('is-visible');
+      }
+      window.dismissStickyBar = function() {
+        bar.classList.remove('is-visible');
+        try { sessionStorage.setItem('keyly_hide_sticky', '1'); } catch (e) {}
+      };
+    })();
+  </script>
 
 </body>
 </html>

@@ -140,7 +140,7 @@
 | `web_line_id` | `line-indonesian-translation` | 經 `/go/?p=web_line_id`，附帶通用翻譯 CPP（`ppid=6cfdeb01-2e1d-425a-9fd0-6a52fd766d97`） |
 | `web_translation` | `iphone-translation-keyboard-comparison`、`how-to-use-keyly-clipboard-translation`、`/translation/` | 前 2 頁經 `/go/?p=web_translation`（附帶通用翻譯 CPP `6cfdeb01-...`），`/translation/` 直連 App Store 並帶同組 `ppid` |
 | `web_writing` | `english-work-reply`、`interview-reply`、`iphone-ai-polite-refusal`、`iphone-ai-leave-request`、`iphone-ai-elderly-reply`、`iphone-ai-message-summary`、`iphone-custom-ai-prompt`、`how-to-use-keyly-ai-rewrite`、`apple-intelligence-vs-ai-keyboard` | 全數經 `/go/?p=web_writing` |
-| `web_zhuyin` | `iphone-zhuyin-keyboard`、`iphone-double-pinyin`、`full-access`、`iphone-keyboard-haptics` | 全數經 `/go/?p=web_zhuyin` |
+| `web_zhuyin` | `iphone-zhuyin-keyboard`、`iphone-zhuyin-selection-fixes`、`iphone-double-pinyin`、`full-access`、`iphone-keyboard-haptics` | 全數經 `/go/?p=web_zhuyin` |
 | `website_landing` | 首頁與英文首頁 | 直連 App Store |
 
 舊代碼（`guide_line_*`、`guide_tr_compare`、`guide_en_reply`、`guide_interview`、`guide_refusal`、`translation_landing`、`guide_clipboard_translation`）自 2026-12-10 起不再產生新資料。2026-12-17 起 `go/index.html` 的 `cppMap` 將泰／越／英代碼切換至 3 組專屬自訂產品頁 `ppid`（`web_translation` 與 `web_line_id` 維持通用翻譯 CPP），並將全站指南頁剩餘的 App Store 直連統一改走 `/go/`。經 `/go/` 的連結，`go_click` 的 `event_label` 同樣記錄群集代碼。
