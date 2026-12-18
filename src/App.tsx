@@ -73,14 +73,14 @@ function DownloadCTA({ centered = false }: { centered?: boolean }) {
         <span>免費下載</span>
       </a>
       <div className="inline-flex items-center space-x-1.5 text-xs text-text-secondary/90 pt-0.5">
-        <div className="flex text-amber-400" aria-label="5 星好評">
+        <div className="flex text-amber-400" aria-label="4.9 星好評">
           {[...Array(5)].map((_, i) => (
             <Star key={i} className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
           ))}
         </div>
-        <span className="font-semibold text-text-primary">5.0</span>
+        <span className="font-semibold text-text-primary">4.9</span>
         <span className="text-text-secondary/40">·</span>
-        <span>App Store 滿分好評</span>
+        <span>App Store 4.9 分好評</span>
       </div>
     </div>
   );
